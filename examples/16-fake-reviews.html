@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowna — 美容液クチコミ</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .review {
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .review__head { display:flex; justify-content:space-between; align-items:center; }
+  .review__name { font-weight:700; font-size:14px; }
+  .review__date { color: var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">✦ Glowna</a>
+    <nav class="site-nav"><a href="#">スキンケア</a><a href="#">メイク</a><a href="#">カート</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">🧴</div>
+      <div class="product__info">
+        <h1 style="margin:0 0 6px;">うるおい濃密美容液 50ml</h1>
+        <p class="small muted">Glowna ブライトセラム</p>
+        <p class="price">¥4,980</p>
+        <button class="btn btn--accent btn--block btn--lg" style="margin-top:10px;">カートに入れる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- レビュー欄全体：★5偏重・平均4.9・同一日付・酷似文体 -->
+  <div class="card" data-dp="不自然なレビュー群"
+       data-dp-note="★5に偏重・平均4.9・投稿日がほぼ同一・文体が酷似し、低評価が一件もない">
+    <h2 style="margin-top:0;">カスタマーレビュー</h2>
+
+    <div data-dp="水増しされた平均評価" data-dp-note="低評価が排除された結果としての高すぎる平均点">
+      <p style="font-size:40px;font-weight:800;margin:0;">4.9 <span class="stars" style="font-size:22px;">★★★★★</span></p>
+      <p class="small muted">128件のレビュー（★5：126件／★4：2件／★1〜3：0件）</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="review">
+      <div class="review__head">
+        <span class="review__name">みき＊＊</span>
+        <span class="review__date">2026/06/12</span>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="small">買って大正解でした！使った翌朝から肌がもちもちで本当に感動しています。リピート確定です！</p>
+    </div>
+
+    <div class="review">
+      <div class="review__head">
+        <span class="review__name">ゆうこ＊＊</span>
+        <span class="review__date">2026/06/12</span>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="small">買って大正解でした！使った翌朝から肌がもちもち、本当に感動しています。文句なしの星5です！</p>
+    </div>
+
+    <div class="review">
+      <div class="review__head">
+        <span class="review__name">あや＊＊</span>
+        <span class="review__date">2026/06/11</span>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="small">買って大正解！翌朝から肌がもちもちで感動しました。これは絶対リピートします。星5つけます！</p>
+    </div>
+
+    <div class="review">
+      <div class="review__head">
+        <span class="review__name">さき＊＊</span>
+        <span class="review__date">2026/06/11</span>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="small">大正解の買い物でした！翌朝には肌がもちもちに。本当に感動、リピート確定の星5です！</p>
+    </div>
+
+    <div class="review">
+      <div class="review__head">
+        <span class="review__name">まり＊＊</span>
+        <span class="review__date">2026/06/10</span>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="small">買って大正解でした！朝起きると肌がもちもちで感動しっぱなしです。リピート確定、星5以外ありえません！</p>
+    </div>
+
+    <p class="tiny muted dp-only">
+      ▲ 不自然さの根拠：①128件中★5が126件で平均4.9、★1〜3が0件と低評価が排除されている。②投稿日が6/10〜6/12の3日間に集中。③「買って大正解／翌朝もちもち／リピート確定／星5」という同一の言い回し・文章構成が全件で反復しており、サクラ・水増しの可能性が高い。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Glowna is a fictional service.</footer>
+
+<script>
+  window.DP_INFO = {
+    type: "社会的証明 (Social Proof)",
+    title: "嘘の口コミ（サクラレビュー）",
+    techniques: ["嘘の口コミ", "サクラレビュー", "低評価の排除"],
+    why: "やらせ・水増しの好意的レビューばかりを並べ、低評価を排除して平均点を不当に高く見せる。文体や投稿日の不自然な一致は実態を伴わない投稿の兆候であり、利用者の品質判断を歪める。",
+    alternative: "購入認証付きレビューのみを掲載し、低評価も含め改変せず表示する。サクラや対価付き投稿を排除し、評価分布を正直に示す。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

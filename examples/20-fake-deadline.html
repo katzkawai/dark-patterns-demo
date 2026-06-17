@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyMart — 本日限定セール</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🛍 BuyMart</a>
+    <nav class="site-nav"><a href="#">セール</a><a href="#">カテゴリ</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<!-- 動的な締切バナー：日付は常に「今日」が差し込まれる -->
+<div class="banner banner--accent" data-dp="偽の締切（毎日延長）" data-dp-note="日付はJSで常に当日が入る。毎日アクセスするたびその日が締切になり、実際には延々と続く">
+  🔥 <strong id="deadline">本日 ○月○日（本日）23:59まで</strong>！特別価格でご提供
+</div>
+
+<div class="container container--narrow">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">☕</div>
+      <div class="product__info">
+        <span class="badge badge--hot">本日限定</span>
+        <h1 style="margin-top:8px;">全自動コーヒーメーカー Brew One</h1>
+        <p class="stars">★★★★☆ <span class="small muted">4.5（622件）</span></p>
+        <p class="price">¥12,800 <span class="price__strike">¥19,800</span> <span class="badge badge--hot">特別価格</span></p>
+      </div>
+    </div>
+
+    <p class="tiny muted dp-only" style="margin:10px 0 0;">
+      ▲ 上の締切の日付は <code>new Date()</code> で常に当日が差し込まれる。つまり毎日が「最終日」であり、価格は実際には恒常的に続いている。
+    </p>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:14px;">本日中に購入する</button>
+
+    <!-- 小さな逃げ文句：実際には終わらないことの裏付け -->
+    <p class="tiny muted" data-dp="逃げ文句" data-dp-note="「予告なく延長される場合があります」＝締切が守られないことを示す免責" style="text-align:center;margin-top:10px;">
+      ※ 本キャンペーンは予告なく延長・再開される場合があります。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ BuyMart is a fictional service.</footer>
+
+<script>
+  // new Date() で「今日」を締切として差し込む。毎日アクセスするたび
+  // その日が締切になるため、実際には期限のない恒常的な割引になる。
+  // ※ 通常のブラウザJSなので new Date() を使用してよい。
+  var now = new Date();
+  var label = "本日 " + (now.getMonth() + 1) + "月" + now.getDate() + "日（本日）23:59まで";
+  document.getElementById("deadline").textContent = label;
+
+  window.DP_INFO = {
+    type: "緊急性 (Urgency)",
+    title: "偽の締切（毎日が「本日まで」）",
+    techniques: ["カウントダウン／偽の締切", "誤解を招く期間限定表示"],
+    why: "「本日23:59まで」を毎日表示して恒常的な緊急性を演出し、いつでも買える商品をあたかも今日限りと誤認させる。日付は常に当日が入るため締切は決して訪れず、「予告なく延長」の小さな逃げ文句がそれを裏付けている。",
+    alternative: "期限を設けるなら固定の終了日時を正確に表示する。終了後は実際に通常価格へ戻し、同じ割引を翌日以降「本日限定」として再掲しない。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maretto — ショッピングカート</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🛒 Maretto</a>
+    <nav class="site-nav"><a href="#">カテゴリ</a><a href="#">セール</a><a href="#">カート</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="flow-steps">
+    <span class="on">①カート</span> › <span>②お届け先</span> › <span>③お支払い</span>
+  </div>
+
+  <div class="card">
+    <h1>ショッピングカート</h1>
+
+    <!-- 利用者が選んだ商品 -->
+    <div class="price-row"><span>ワイヤレスイヤホン Maretto Air　×1</span><span>¥6,980</span></div>
+    <hr class="divider">
+
+    <!-- ここから：選んでいないのに最初からカートに入りチェック済みのオプション -->
+    <div class="check-row" data-dp="プリチェックされた延長保証"
+         data-dp-note="利用者が選んでいないのに初期状態でカートに追加・チェック済み">
+      <input type="checkbox" id="warranty" checked onchange="recalc()">
+      <label for="warranty">
+        延長保証（3年）<br>
+        <span class="small muted">¥1,980 ／ 安心の長期サポート</span>
+      </label>
+    </div>
+
+    <div class="check-row" data-dp="プリチェックされた配送オプション"
+         data-dp-note="利用者が選んでいないのに初期状態でカートに追加・チェック済み">
+      <input type="checkbox" id="shipping" checked onchange="recalc()">
+      <label for="shipping">
+        あんしん配送オプション<br>
+        <span class="small muted">¥500 ／ 破損・紛失を補償</span>
+      </label>
+    </div>
+
+    <p class="tiny muted dp-only">
+      ▲ 「延長保証」「あんしん配送」は自分でカートに入れた品目ではない。既定でチェック済みのため、明細を見落とすと黙って +¥2,480 加算される。
+    </p>
+
+    <hr class="divider">
+    <div class="price-row"><span>商品小計</span><span id="subtotal">¥9,460</span></div>
+    <div class="price-row price-row--total">
+      <span>合計</span><span id="total">¥9,460</span>
+    </div>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:18px;">レジに進む</button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">送料無料・最短翌日お届け</p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Maretto is a fictional service.</footer>
+
+<script>
+  var BASE = 6980;
+  function recalc() {
+    var total = BASE;
+    if (document.getElementById('warranty').checked) total += 1980;
+    if (document.getElementById('shipping').checked) total += 500;
+    var s = '¥' + total.toLocaleString();
+    document.getElementById('subtotal').textContent = s;
+    document.getElementById('total').textContent = s;
+  }
+  window.DP_INFO = {
+    type: "こっそり (Sneaking)",
+    title: "こっそりカートへ（プリチェック）",
+    techniques: ["こっそりカートへ", "プリチェック", "オプトアウト前提"],
+    why: "利用者が選択していない有料オプションを既定でカートに入れチェック済みにし、合計に黙って加算する。明細を一行ずつ確認しない利用者の見落としによる購入を狙う。",
+    alternative: "追加オプションは初期状態で未選択（オプトイン）にし、利用者が能動的に選んだものだけを計上する。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

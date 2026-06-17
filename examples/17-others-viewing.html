@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YadoNavi — 宿・ホテル予約</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🏨 YadoNavi</a>
+    <nav class="site-nav"><a href="#">国内宿</a><a href="#">海外ホテル</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">🌅</div>
+      <div class="product__info">
+        <span class="badge badge--hot">人気</span>
+        <h1 style="margin-top:8px;">海辺の温泉宿 凪（なぎ）／オーシャンビュー和室</h1>
+        <p class="small muted">静岡県・伊豆／2名1室・朝夕食付き</p>
+        <p class="stars">★★★★☆ <span class="small muted">4.3（512件）</span></p>
+        <p class="price">¥18,400 <span class="small muted">／1泊・税込</span></p>
+      </div>
+    </div>
+
+    <!-- アクティビティメッセージ群（社会的証明の演出） -->
+    <div class="notice" data-dp="アクティビティメッセージ" data-dp-note="同時閲覧者数・検討者数の表示。検証できない数値で競争心と希少感を煽る">
+      <p style="margin:0 0 6px;">🔥 今この宿を <strong id="viewing">27</strong>人 が見ています</p>
+      <p style="margin:0 0 6px;">🛒 他に <strong id="carting">5</strong>人 がこの部屋をカートに入れています</p>
+      <p style="margin:0;">📅 過去24時間で <strong id="booked">18</strong>件 予約されました</p>
+      <p class="tiny muted dp-only" style="margin:8px 0 0;">
+        ▲ これらの数値は下のスクリプトで数秒おきにランダム変動しており、実際の閲覧者・検討者の実測値ではない。
+      </p>
+    </div>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:6px;">この部屋を予約する</button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">残りわずか・お早めにどうぞ</p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ YadoNavi is a fictional service.</footer>
+
+<script>
+  // 「実データ風」だが根拠のない演出。数秒おきに微妙に増減させて
+  // 常に誰かが見ている／検討している、という臨場感を作り出す。
+  function jitter(id, lo, hi) {
+    var el = document.getElementById(id);
+    var cur = parseInt(el.textContent, 10);
+    var next = cur + (Math.random() < 0.5 ? -1 : 1) * (Math.floor(Math.random() * 3) + 1);
+    if (next < lo) next = lo;
+    if (next > hi) next = hi;
+    el.textContent = next;
+  }
+  setInterval(function () { jitter("viewing", 18, 41); }, 2500);
+  setInterval(function () { jitter("carting", 2, 9); }, 4200);
+  setInterval(function () { jitter("booked", 12, 26); }, 6000);
+
+  window.DP_INFO = {
+    type: "社会的証明 (Social Proof)",
+    title: "アクティビティメッセージ（閲覧者数・検討者数）",
+    techniques: ["アクティビティメッセージ", "誤解を招く社会的証明"],
+    why: "「今◯人が見ている」「他◯人がカートに入れた」といった検証不能な同時閲覧・検討者数を表示し、希少感と競争心を煽る。利用者は他者に先を越される不安から、冷静な比較検討をせずに即決しやすくなる。",
+    alternative: "アクティビティを表示するなら実測値のみとし、集計方法・対象期間といった根拠を明示する。煽りを目的とした変動演出やランダム生成は行わない。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

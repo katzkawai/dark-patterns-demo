@@ -1,0 +1,98 @@
+/* =========================================================
+   ab.css — A/B 実験ハーネス用の追加スタイル（base.css を流用）
+   ========================================================= */
+
+.exp-progress {
+  max-width: 640px;
+  margin: 0 auto 18px;
+  display: flex;
+  gap: 6px;
+}
+.exp-progress span {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+}
+.exp-progress span.done { background: var(--ok); }
+.exp-progress span.now { background: var(--brand); }
+
+.exp-step { display: none; }
+.exp-step.active { display: block; }
+
+.exp-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: #edf2f7;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+/* 同意・デブリーフのボックス */
+.consent-box {
+  background: #f7fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 13px;
+  margin: 14px 0;
+}
+.consent-box ul { margin: 8px 0 0; padding-left: 18px; }
+.consent-box li { margin: 4px 0; }
+
+/* Cookie バナー（シナリオ3） */
+.cookie-banner {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fff;
+}
+.cookie-banner.is-dark {
+  /* 介入群：受入が派手・拒否が極小 */
+}
+.cookie-actions-fair {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cookie-actions-fair .btn { flex: 1; }
+
+.cookie-actions-dark { margin-top: 12px; }
+.cookie-actions-dark .reject-link {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #a0aec0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* デブリーフの群バッジ */
+.arm-badge {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.arm-badge.control { background: #e6fffa; color: #234e52; }
+.arm-badge.treatment { background: #fff5f5; color: #822727; }
+
+.debrief-item {
+  border-left: 3px solid var(--border);
+  padding: 8px 0 8px 14px;
+  margin: 12px 0;
+}
+.debrief-item.hit { border-left-color: var(--accent); }
+.debrief-item.safe { border-left-color: var(--ok); }
+
+.exp-hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+}

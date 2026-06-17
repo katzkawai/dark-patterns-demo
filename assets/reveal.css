@@ -1,0 +1,125 @@
+/* =========================================================
+   reveal.css — 「種明かし」トグル＆解説オーバーレイ
+   ========================================================= */
+
+/* トグルボタン（右上固定） */
+.dp-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9999;
+  background: #1a202c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font-family: inherit;
+}
+.dp-toggle:hover { background: #2d3748; }
+.dp-toggle.is-on { background: var(--accent, #e53e3e); }
+
+/* 戻るリンク（左上固定） */
+.dp-back {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a202c;
+  border: 1px solid #cbd5e0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ハイライト表示（種明かしON時のみ body.dp-reveal が付く） */
+body.dp-reveal [data-dp] {
+  outline: 2px dashed var(--accent, #e53e3e);
+  outline-offset: 2px;
+  position: relative;
+  background: rgba(229, 62, 62, 0.05);
+}
+body.dp-reveal [data-dp]::after {
+  content: "⚠ " attr(data-dp);
+  position: absolute;
+  top: -10px;
+  left: -2px;
+  transform: translateY(-100%);
+  background: var(--accent, #e53e3e);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px 4px 4px 0;
+  white-space: nowrap;
+  z-index: 5;
+  pointer-events: none;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+/* 解説パネル（下部固定、種明かしON時に表示） */
+.dp-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 45vh;
+  overflow-y: auto;
+  background: #1a202c;
+  color: #e2e8f0;
+  z-index: 9998;
+  padding: 18px 20px 22px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.3);
+  display: none;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.7;
+}
+body.dp-reveal .dp-panel { display: block; }
+
+.dp-panel__inner { max-width: 880px; margin: 0 auto; }
+.dp-panel h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #fff;
+}
+.dp-panel .dp-type {
+  display: inline-block;
+  background: var(--accent, #e53e3e);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.dp-panel dl { margin: 12px 0 0; }
+.dp-panel dt {
+  font-weight: 700;
+  color: #fbd38d;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.dp-panel dd { margin: 2px 0 0; font-size: 14px; color: #cbd5e0; }
+.dp-panel .dp-ok dt { color: #9ae6b4; }
+.dp-panel a { color: #90cdf4; }
+.dp-panel__close {
+  float: right;
+  background: none;
+  border: 1px solid #4a5568;
+  color: #cbd5e0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 種明かしOFF時は注記類を隠す（研究メモが本物UIを邪魔しないよう） */
+.dp-only { display: none; }
+body.dp-reveal .dp-only { display: block; }

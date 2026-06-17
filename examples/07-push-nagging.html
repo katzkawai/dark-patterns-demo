@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepWalk — フィットネス記録</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .app-stat { text-align:center; padding:24px 0; }
+  .app-stat .num { font-size:46px; font-weight:800; color:var(--brand); line-height:1; }
+  .app-stat .lbl { color:var(--muted); font-size:13px; margin-top:6px; }
+  .modal-mask {
+    position:fixed; inset:0; background:rgba(0,0,0,0.45);
+    display:none; align-items:center; justify-content:center; z-index:9000; padding:20px;
+  }
+  .modal-mask.open { display:flex; }
+  .modal {
+    background:#fff; border-radius:14px; max-width:360px; width:100%;
+    padding:26px 22px; box-shadow:0 12px 40px rgba(0,0,0,0.3); text-align:center;
+  }
+  .modal .modal-ico { font-size:42px; }
+  .modal h2 { font-size:19px; margin:10px 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">👟 StepWalk</a>
+    <nav class="site-nav"><a href="#">記録</a><a href="#">仲間</a><a href="#">設定</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <h1>今日のアクティビティ</h1>
+    <div class="app-stat">
+      <div class="num">6,482</div>
+      <div class="lbl">歩 ／ 目標 8,000 歩</div>
+    </div>
+    <hr class="divider">
+    <div class="price-row"><span>消費カロリー</span><span>248 kcal</span></div>
+    <div class="price-row"><span>移動距離</span><span>4.6 km</span></div>
+    <p class="small muted" style="margin-top:14px;">記録を続けて健康習慣を身につけましょう。</p>
+  </div>
+</div>
+
+<!-- 通知ON要請モーダル：完全拒否の選択肢が無い -->
+<div class="modal-mask open" id="mask">
+  <div class="modal" data-dp="執拗な繰り返し" data-dp-note="「また後で」を押しても数秒後に同じモーダルが再出現。拒否の意思は記録されない">
+    <div class="modal-ico">🔔</div>
+    <h2>プッシュ通知をオンにしませんか？</h2>
+    <p class="small muted">毎日の歩数リマインドで、目標達成率がぐっと上がります。</p>
+
+    <div data-dp="完全な拒否手段が無い" data-dp-note="選択肢は2つだけ。「今後表示しない」が存在しない">
+      <button class="btn btn--primary btn--block btn--lg" style="margin-top:14px;" onclick="acceptPush()">
+        はい、オンにする
+      </button>
+      <button class="btn btn--link" style="margin-top:6px;" onclick="laterPush()">また後で</button>
+    </div>
+
+    <p class="tiny muted dp-only" style="margin-top:10px;">
+      ▲ 「いいえ・今後表示しない」が無く、「また後で」は先送りにしかならない。拒否の意思が記録されないため何度でも繰り返せる。
+    </p>
+    <p class="tiny muted dp-only" id="nagCount" style="margin-top:4px;"></p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ StepWalk is a fictional service.</footer>
+
+<script>
+  var nagTimes = 0;
+  function updateCount() {
+    var el = document.getElementById('nagCount');
+    if (el) el.textContent = '▲ このモーダルの再表示回数：' + nagTimes + ' 回';
+  }
+  function acceptPush() {
+    document.getElementById('mask').classList.remove('open');
+  }
+  function laterPush() {
+    document.getElementById('mask').classList.remove('open');
+    // 「また後で」は拒否として記録されず、数秒後に再出現する
+    setTimeout(function () {
+      nagTimes++;
+      updateCount();
+      document.getElementById('mask').classList.add('open');
+    }, 4000);
+  }
+  updateCount();
+
+  window.DP_INFO = {
+    type: "執拗な繰り返し (Nagging)",
+    title: "通知ONを繰り返し迫るモーダル",
+    techniques: ["企業が望む行動への繰り返し要請", "完全な拒否手段の欠如"],
+    why: "「はい」か「また後で」の2択しかなく、明確な拒否を選べない。「また後で」は意思として記録されず数秒後に同じ要請が再出現するため、利用者は根負けして最終的に企業の望む選択を取らされる。",
+    alternative: "「今後表示しない」を明示し、一度拒否したら一定期間（または永続的に）再要請しない。要請は頻度を制限する。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

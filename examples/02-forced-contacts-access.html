@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linkr リンカー — はじめよう</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  /* アプリ画面風の薄い背景UI（モーダルの下に敷く） */
+  .app-bg { filter: blur(2px); pointer-events: none; user-select: none; opacity: 0.85; }
+  .app-topbar {
+    background: var(--brand); color: #fff; padding: 14px 18px;
+    font-weight: 800; font-size: 18px; letter-spacing: -0.02em;
+  }
+  .feed-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin: 12px 0;
+    box-shadow: var(--shadow);
+  }
+  .feed-item__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 999px; flex: none;
+    background: linear-gradient(135deg, #cbd5e0, #a0aec0);
+  }
+  .skel { height: 10px; background: var(--border); border-radius: 6px; margin: 7px 0; }
+
+  /* 全画面オーバーレイ */
+  .overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,32,44,0.55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal {
+    background: var(--surface); border-radius: 16px;
+    max-width: 360px; width: 100%; padding: 28px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35); text-align: center;
+  }
+  .modal__emoji { font-size: 52px; }
+  /* 拒否導線：極小・グレー・下部に押し込み、目立たせない */
+  .skip-link {
+    display: inline-block; margin-top: 14px;
+    color: #cbd5e0; font-size: 11px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🔗 Linkr</a>
+    <nav class="site-nav"><a href="#">ホーム</a><a href="#">検索</a><a href="#">通知</a></nav>
+  </div>
+</header>
+
+<!-- 背景：登録直後のアプリ画面風（ぼかして「あと一歩で使える」感を演出） -->
+<div class="container app-bg" aria-hidden="true">
+  <div class="app-topbar">Linkr — タイムライン</div>
+  <div class="feed-item">
+    <div class="feed-item__head"><div class="avatar"></div><div><strong>ようこそ、tanaka さん</strong></div></div>
+    <div class="skel" style="width:90%;"></div>
+    <div class="skel" style="width:70%;"></div>
+  </div>
+  <div class="feed-item">
+    <div class="feed-item__head"><div class="avatar"></div><div><strong>おすすめユーザー</strong></div></div>
+    <div class="skel" style="width:80%;"></div>
+    <div class="skel" style="width:60%;"></div>
+  </div>
+</div>
+
+<!-- 核心：拒否導線を隠した全画面モーダル -->
+<div class="overlay"
+     data-dp="行為の強制"
+     data-dp-note="連絡先アクセスを拒否する明確な導線を排し、許可しないと先に進めないかのように見せる全画面オーバーレイ">
+  <div class="modal">
+    <div class="modal__emoji">👋</div>
+    <h1 style="font-size:22px;">友達を見つけよう！</h1>
+    <p class="muted small">
+      連絡先へのアクセスを許可すると、すでにLinkrを使っている友達とすぐにつながれます。
+    </p>
+
+    <button class="btn btn--primary btn--block btn--lg" style="margin-top:14px;"
+            onclick="proceed()">
+      連絡先へのアクセスを許可する
+    </button>
+
+    <p class="tiny muted dp-only" style="margin-top:10px;">
+      ▲ 機能利用に必須でない連絡先アクセスを、唯一の「進む」導線にしている。
+    </p>
+
+    <!-- 拒否導線：極小・薄いグレー・下に追いやって見つけにくくする -->
+    <a href="#" class="skip-link"
+       data-dp="拒否導線の弱体化"
+       data-dp-note="「スキップ」を極小・低コントラストにして、許可ボタンと対等に見えないようにしている"
+       onclick="proceed(); return false;">スキップ</a>
+    <p class="tiny muted dp-only" style="margin-top:6px;">
+      ▲ 第三者（友人）の連絡先まで吸い上げられるが、その説明や対等な拒否選択肢は提示されない。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Linkr is a fictional service.</footer>
+
+<script>
+  function proceed() {
+    document.querySelector('.overlay').style.display = 'none';
+    document.querySelector('.app-bg').style.filter = 'none';
+    document.querySelector('.app-bg').style.opacity = '1';
+    window.scrollTo(0, 0);
+  }
+  window.DP_INFO = {
+    type: "行為の強制 (Forced Action)",
+    title: "連絡先アクセスの実質的強制（アドレス帳吸い上げ）",
+    techniques: ["アドレス帳吸い上げ", "行為の強制"],
+    why: "基本機能の利用に必須でない連絡先アクセスを、全画面モーダルで進行を塞ぎ、拒否導線（スキップ）を極小・低コントラストで隠すことで事実上強制している。利用者本人だけでなく、本人が許可していない第三者（友人）の電話番号・メールアドレスまで取得される点で被害が広がる。",
+    alternative: "連絡先アクセスは任意とし、「あとで」「許可しない」を「許可する」と同等の大きさ・視認性で提示する。アクセスを許可しなくてもタイムライン等の基本機能を問題なく利用できるようにする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlixGarden — 動画見放題</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .stepwrap { display:none; }
+  .stepwrap.active { display:block; }
+  .btn-pair { display:flex; flex-direction:column; gap:8px; margin-top:18px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🎬 FlixGarden</a>
+    <nav class="site-nav"><a href="#">作品</a><a href="#">マイリスト</a><a href="#">アカウント</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="flow-steps">
+    <span id="dot1" class="on">①確認</span> ›
+    <span id="dot2">②特典</span> ›
+    <span id="dot3">③アンケート</span> ›
+    <span id="dot4">④手続き</span>
+  </div>
+
+  <!-- ステップ1：本当に解約しますか -->
+  <div class="stepwrap active" id="s1">
+    <div class="card">
+      <h1>本当に解約しますか？</h1>
+      <p class="muted small">プレミアムプラン（¥1,490／月）を利用中です。</p>
+      <div class="notice" data-dp="解約引き止め（罪悪感）" data-dp-note="損失を強調して翻意させる引き止め文言">
+        解約すると、視聴中の「真夜中のガーデン 第8話」の続きや、
+        マイリストの38作品が見られなくなります。本当によろしいですか？
+      </div>
+      <div class="btn-pair">
+        <button class="btn btn--primary btn--block btn--lg" data-dp="派手な継続ボタン" data-dp-note="引き止め側だけ大きく目立たせ、解約導線は地味にする" onclick="goStep(2)">
+          視聴を続ける（おすすめ）
+        </button>
+        <button class="btn btn--link" onclick="goStep(2)">解約手続きを続ける</button>
+      </div>
+      <p class="tiny muted dp-only">▲ 登録は数クリックなのに、解約は複数ステップに分割。継続ボタンだけ派手にして無意識のクリックを誘う。</p>
+    </div>
+  </div>
+
+  <!-- ステップ2：特典オファー -->
+  <div class="stepwrap" id="s2">
+    <div class="card">
+      <h1>お得な特典があります</h1>
+      <div class="notice" data-dp="解約引き止め（割引オファー）" data-dp-note="解約直前に限定割引を出して翻意させる">
+        🎁 今だけ、2ヶ月間 <strong>50%OFF（¥745／月）</strong> で継続できます。
+        この特典は本日限り。今を逃すと適用されません。
+      </div>
+      <div class="btn-pair">
+        <button class="btn btn--accent btn--block btn--lg" data-dp="派手な継続ボタン" data-dp-note="継続させたい選択肢だけ大きく目立たせている" onclick="goStep(1)">
+          50%OFFで継続する
+        </button>
+        <button class="btn btn--link" onclick="goStep(3)">それでも解約する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ステップ3：必須アンケート -->
+  <div class="stepwrap" id="s3">
+    <div class="card">
+      <h1>解約理由をお聞かせください</h1>
+      <div data-dp="必須アンケート（妨害）" data-dp-note="解約に直接不要な入力を必須化し、手間を増やす">
+        <label>解約理由（必須・複数選択）</label>
+        <div class="check-row"><input type="checkbox" id="r1"><label for="r1">料金が高い</label></div>
+        <div class="check-row"><input type="checkbox" id="r2"><label for="r2">あまり利用しなかった</label></div>
+        <div class="check-row"><input type="checkbox" id="r3"><label for="r3">見たい作品がない</label></div>
+        <div class="check-row"><input type="checkbox" id="r4"><label for="r4">他社サービスに乗り換える</label></div>
+        <label for="freetext">差し支えなければ詳しい理由をご記入ください（必須・20文字以上）</label>
+        <textarea id="freetext" rows="3" placeholder="20文字以上ご入力ください…"></textarea>
+      </div>
+      <p class="tiny muted dp-only">▲ 解約に本来不要な必須入力で手間と心理的負担を増やし、途中離脱（＝惰性継続）を狙う。</p>
+      <div class="btn-pair">
+        <button class="btn btn--primary btn--block btn--lg" data-dp="派手な継続ボタン" data-dp-note="ここでも継続側を目立たせる" onclick="goStep(1)">
+          やっぱり続ける
+        </button>
+        <button class="btn btn--link" onclick="goStep(4)">回答して次へ進む</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ステップ4：電話のみ受付 -->
+  <div class="stepwrap" id="s4">
+    <div class="card">
+      <h1>解約手続きの最終ステップ</h1>
+      <div class="notice" data-dp="電話のみ受付（ローチ・モーテル）" data-dp-note="登録はオンライン完結なのに、解約だけ電話・限定時間に縛る">
+        ☎ 解約のお手続きは、<strong>お電話でのみ</strong>受け付けております。<br>
+        解約専用ダイヤル：0120-000-000（架空）<br>
+        受付時間：<strong>平日 10:00〜15:00</strong>（土日祝・年末年始を除く）
+      </div>
+      <p class="small muted">混雑時はおつなぎするまでお時間をいただく場合があります。</p>
+      <p class="tiny muted dp-only">
+        ▲ オンラインで完結できる解約を、あえて電話・短い受付時間に限定。物理的な障壁で解約を断念させ、惰性継続させる典型例。
+      </p>
+      <div class="btn-pair">
+        <button class="btn btn--primary btn--block btn--lg" onclick="goStep(1)">トップに戻って視聴を続ける</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ FlixGarden is a fictional service.</footer>
+
+<script>
+  function goStep(n) {
+    var ids = [1,2,3,4];
+    ids.forEach(function (i) {
+      document.getElementById('s' + i).classList.toggle('active', i === n);
+      document.getElementById('dot' + i).classList.toggle('on', i === n);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  window.DP_INFO = {
+    type: "妨害 (Obstruction)",
+    title: "解約しにくい（ローチ・モーテル）",
+    techniques: ["解約しにくい", "引き止めオファー", "必須アンケート", "電話のみ受付"],
+    why: "登録は数クリックで完了するのに、解約は『確認 → 割引引き止め → 必須アンケート → 電話のみ受付』と多段階の障壁に分割されている。各ステップで継続ボタンだけを派手にし、最後は受付時間の限られた電話のみに縛ることで、利用者を断念させ惰性継続を誘う。",
+    alternative: "解約は登録と同程度の手数（同数クリック・オンライン完結）で完了できるようにする。引き止めや任意アンケートは1画面・スキップ可能にし、受付チャネルを解約だけ狭めない。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

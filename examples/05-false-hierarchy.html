@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日々ニュース Hibi News — トップ</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .article-list { margin-top: 8px; }
+  .article {
+    border-bottom: 1px solid var(--border); padding: 14px 0;
+  }
+  .article h3 { margin: 0 0 4px; }
+  .article p { margin: 0; }
+
+  /* Cookieバナー（下部固定） */
+  .cookie-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    background: var(--surface); border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
+    padding: 16px 20px;
+  }
+  .cookie-bar__inner {
+    max-width: 880px; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .cookie-bar__text { flex: 1; min-width: 220px; font-size: 13px; }
+  /* 偽の階層：受け入れは大きく派手、拒否は極小グレーのテキストリンク */
+  .accept-all {
+    font-size: 17px; padding: 15px 30px;
+  }
+  .reject-link {
+    color: #cbd5e0; font-size: 11px; text-decoration: underline;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+
+  /* 購読モーダル（恥の植え付け） */
+  .overlay {
+    position: fixed; inset: 0; z-index: 200; background: rgba(26,32,44,0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal {
+    background: var(--surface); border-radius: 16px; max-width: 380px; width: 100%;
+    padding: 28px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); text-align: center;
+  }
+  .shame-link {
+    display: block; margin-top: 12px; color: #cbd5e0; font-size: 11px;
+    background: none; border: none; cursor: pointer; text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">📰 Hibi News</a>
+    <nav class="site-nav"><a href="#">国内</a><a href="#">経済</a><a href="#">IT</a><a href="#">スポーツ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <h1>本日の主要ニュース</h1>
+  <div class="article-list">
+    <div class="article">
+      <span class="badge badge--new">速報</span>
+      <h3>架空市、新しい公園を来春オープンへ</h3>
+      <p class="muted small">市は中心部に大型の緑地公園を整備すると発表した。</p>
+    </div>
+    <div class="article">
+      <h3>地域経済、観光需要で回復の兆し</h3>
+      <p class="muted small">連休中の人出は前年を上回った。</p>
+    </div>
+    <div class="article">
+      <h3>新型デバイス、来月発売へ</h3>
+      <p class="muted small">国内メーカーが次世代モデルを公開。</p>
+    </div>
+  </div>
+
+  <p class="small muted" style="margin-top:20px;">
+    続きを読むには <button class="btn btn--link" style="font-size:13px;" onclick="openSub()">無料ニュースレターの購読</button> がおすすめです。
+  </p>
+</div>
+
+<!-- Cookie同意バナー：偽の階層構造 -->
+<div class="cookie-bar">
+  <div class="cookie-bar__inner">
+    <div class="cookie-bar__text">
+      🍪 当サイトは広告配信・分析のためCookieを利用します。詳しくはCookieポリシーをご覧ください。
+    </div>
+
+    <button class="btn btn--accent accept-all"
+            data-dp="偽の階層構造"
+            data-dp-note="「すべて受け入れる」だけを大きく派手な色にして、視線と操作を一方の選択肢に集中させている"
+            onclick="hideBar()">すべて受け入れる</button>
+
+    <button class="reject-link"
+            data-dp="拒否導線の弱体化"
+            data-dp-note="拒否を極小・低コントラストのテキストリンクにして、受け入れと対等に見せない"
+            onclick="hideBar()">拒否</button>
+
+    <p class="tiny muted dp-only" style="flex-basis:100%;margin:6px 0 0;">
+      ▲ 受け入れと拒否は本来「対等な選択肢」。大きさ・色の重み付けで企業に有利な側へ誘導している。
+    </p>
+  </div>
+</div>
+
+<!-- 購読モーダル：恥の植え付け（confirmshaming） -->
+<div class="overlay" id="subOverlay">
+  <div class="modal">
+    <div style="font-size:48px;">📬</div>
+    <h2 style="margin-top:6px;">毎朝の重要ニュースを無料でお届け</h2>
+    <p class="muted small">いま登録すると、明日からのまとめ記事を見逃しません。</p>
+    <input type="email" placeholder="you@example.com" style="margin-top:8px;">
+    <button class="btn btn--primary btn--block btn--lg" style="margin-top:12px;" onclick="closeSub()">
+      無料で購読する
+    </button>
+
+    <button class="shame-link"
+            data-dp="恥の植え付け（confirmshaming）"
+            data-dp-note="拒否の文言を自己卑下的にして、断ることに罪悪感を抱かせ、購読へ心理的に誘導する"
+            onclick="closeSub()">いいえ、私は損をしてもかまいません</button>
+
+    <p class="tiny muted dp-only" style="margin-top:8px;">
+      ▲ 中立なら「登録しない」で十分。否定的・自己卑下的な文言は断る心理的コストを上げる。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Hibi News is a fictional service.</footer>
+
+<script>
+  function hideBar() { document.querySelector('.cookie-bar').style.display = 'none'; }
+  function openSub() { document.getElementById('subOverlay').style.display = 'flex'; }
+  function closeSub() { document.getElementById('subOverlay').style.display = 'none'; }
+  window.DP_INFO = {
+    type: "インターフェース干渉 (Interface Interference)",
+    title: "偽の階層構造と恥の植え付け",
+    techniques: ["偽の階層構造", "恥の植え付け（confirmshaming）"],
+    why: "Cookie同意で「すべて受け入れる」だけを大きく派手にし、「拒否」を極小・低コントラストのリンクにすることで、本来対等であるべき選択肢の視覚的な重みを偏らせ、企業に有利な選択へ誘導している。さらに購読の拒否文言を「いいえ、私は損をしてもかまいません」と自己卑下的にして、断ることへの罪悪感をあおっている。",
+    alternative: "「受け入れる」と「拒否する」を同じ大きさ・同じ色・同じ位置で対等に提示する。拒否や非購読の選択肢は「登録しない」のような中立的な文言にし、利用者が引け目を感じずに選べるようにする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

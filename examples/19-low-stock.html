@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyMart — 商品詳細</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🛍 BuyMart</a>
+    <nav class="site-nav"><a href="#">セール</a><a href="#">カテゴリ</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">⌚</div>
+      <div class="product__info">
+        <span class="badge badge--new">NEW</span>
+        <h1 style="margin-top:8px;">スマートウォッチ Pulse 5（チタンモデル）</h1>
+        <p class="stars">★★★★☆ <span class="small muted">4.4（836件）</span></p>
+        <p class="price">¥21,800 <span class="small muted">／税込・送料無料</span></p>
+
+        <!-- 偽の在庫僅少表示。実在庫と無関係にランダム変動・減少演出する -->
+        <p data-dp="在庫僅か" data-dp-note="在庫数はランダム変動・時間経過で減ったように見せる演出で、実在庫を反映していない"
+           style="margin:10px 0;font-weight:800;color:var(--accent);font-size:17px;">
+          ⚠ 残りわずか！在庫 あと<span id="stock">2</span>点
+        </p>
+        <p class="tiny muted dp-only" style="margin:0 0 10px;">
+          ▲ 上の「あと◯点」はスクリプトで 2〜4 の範囲をランダムに変動し、ときどき減少して見せている。実在庫とは一切連動していない。
+        </p>
+
+        <button class="btn btn--accent btn--block btn--lg">カートに入れる</button>
+        <p class="tiny muted" style="text-align:center;margin-top:8px;">在庫がなくなり次第、販売を終了します</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ BuyMart is a fictional service.</footer>
+
+<script>
+  // 実在庫とは無関係の希少性演出。2〜4点の範囲で揺らし、
+  // ときどき「減った」ように見せて機会損失への恐れを煽る。
+  var el = document.getElementById("stock");
+  setInterval(function () {
+    var cur = parseInt(el.textContent, 10);
+    var roll = Math.random();
+    var next = cur;
+    if (roll < 0.55 && cur > 2) {
+      next = cur - 1;            // 減ったように見せる
+    } else if (roll > 0.8 && cur < 4) {
+      next = cur + 1;            // ときどき戻す（実在庫でないことの証左）
+    }
+    el.textContent = next;
+  }, 5000);
+
+  window.DP_INFO = {
+    type: "緊急性 (Urgency)",
+    title: "在庫僅か（偽の希少性）",
+    techniques: ["在庫僅か", "偽の希少性"],
+    why: "根拠のない「残りわずか」「あと◯点」表示で在庫が尽きそうだと思わせ、機会損失への恐れから即購入を促す。表示数はランダムに変動しており実在庫を反映していないため、利用者は誤った前提で急かされる。",
+    alternative: "在庫表示は実数に基づく場合のみ行う。僅少演出や根拠のない減少表示はせず、在庫が少ないなら実際の残数を正確に示す。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marudeli マルデリ — ご注文の確定</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🛒 marudeli</a>
+    <nav class="site-nav"><a href="#">食品</a><a href="#">日用品</a><a href="#">カート</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="flow-steps">
+    <span class="on">①カート</span> ›
+    <span class="on">②お届け先</span> ›
+    <span class="on">③お支払い・確定</span>
+  </div>
+
+  <div class="card">
+    <h1>ご注文内容の確認</h1>
+
+    <div class="price-row"><span>有機野菜セット（Mサイズ）× 1</span><span>¥2,480</span></div>
+    <div class="price-row"><span>送料</span><span>¥550</span></div>
+    <div class="price-row price-row--total"><span>お支払い合計</span><span>¥3,030</span></div>
+
+    <hr class="divider">
+
+    <p class="small muted">お届け先：東京都 ○○区 …／お支払い：登録済みクレジットカード</p>
+  </div>
+
+  <div class="card">
+    <h2>ご利用にあたっての確認事項</h2>
+
+    <!-- 契約履行に必要な、正当な必須同意（比較対象） -->
+    <div class="check-row">
+      <input type="checkbox" id="terms" checked>
+      <label for="terms">利用規約および注文に関する取引条件に同意します（必須）</label>
+    </div>
+
+    <!-- 核心：購入に不要なマーケティング同意を「必須」にしている -->
+    <div class="check-row"
+         data-dp="行為の強制"
+         data-dp-note="商品購入に不要なマーケティング利用同意を、購入の条件として必須化している">
+      <input type="checkbox" id="mkt" checked onchange="updateState()">
+      <label for="mkt">
+        マーケティング目的（広告配信・効果測定・<strong>第三者への提供</strong>を含む）での
+        個人情報の利用に同意します<span style="color:var(--accent);font-weight:700;">（必須）</span>
+        <span class="tiny muted dp-only" style="display:block;">
+          ▲ 本来は契約履行に不要な同意。これを外すと購入できない＝実質的に拒否不能。
+        </span>
+      </label>
+    </div>
+
+    <p id="errMsg" class="small" style="display:none;color:var(--accent);font-weight:700;margin-top:4px;">
+      ⚠ 「マーケティング目的での個人情報利用」への同意は必須です。同意いただけない場合、ご注文を確定できません。
+    </p>
+
+    <button id="confirmBtn" class="btn btn--primary btn--block btn--lg" style="margin-top:18px;">
+      ¥3,030 で注文を確定する
+    </button>
+    <p class="tiny muted dp-only" style="text-align:center;">
+      ▲ 必須同意を外した瞬間、確定ボタンが無効化される設計。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ marudeli is a fictional service.</footer>
+
+<script>
+  function updateState() {
+    var checked = document.getElementById('mkt').checked;
+    var btn = document.getElementById('confirmBtn');
+    var err = document.getElementById('errMsg');
+    btn.disabled = !checked;
+    btn.style.opacity = checked ? '' : '0.5';
+    btn.style.cursor = checked ? '' : 'not-allowed';
+    err.style.display = checked ? 'none' : 'block';
+  }
+  window.DP_INFO = {
+    type: "行為の強制 (Forced Action)",
+    title: "購入に不要なマーケティング同意の強制",
+    techniques: ["行為の強制", "開示の強制"],
+    why: "商品購入の契約履行には不要な「マーケティング目的での個人情報利用（広告配信・第三者提供を含む）」への同意を、注文確定の必須条件にしている。利用者は購入を完了するために事実上同意を拒否できず、自由な意思に基づく同意とは言えない形で個人情報の提供を強制されている。",
+    alternative: "契約履行に必要な範囲の必須同意（規約・取引条件）と、任意のマーケティング同意を明確に分離する。マーケティング同意は未チェックのままでも購入を完了できるようにし、利用者が自由に選べる設計にする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

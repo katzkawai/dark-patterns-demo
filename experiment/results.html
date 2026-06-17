@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B実験 結果ダッシュボード — 研究者用</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="ab.css">
+<style>
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px; }
+  .toolbar input[type=number] { width:90px; }
+  .res-table { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+  .res-table th, .res-table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); }
+  .res-table th { color:var(--muted); font-weight:700; font-size:12px; }
+  .bar { height:18px; border-radius:4px; background:var(--border); position:relative; overflow:hidden; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; display:block; }
+  .bar.control > i { background:#38b2ac; }
+  .bar.treatment > i { background:#e53e3e; }
+  .barwrap { display:grid; grid-template-columns:140px 1fr 70px; gap:10px; align-items:center; margin:8px 0; font-size:13px; }
+  .sig { font-weight:800; }
+  .sig.yes { color:#c53030; }
+  .sig.no  { color:var(--muted); }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#edf2f7; color:var(--muted); }
+  .ci { font-variant-numeric: tabular-nums; color:var(--muted); font-size:12px; }
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-top:12px; }
+  .stat { background:#f7fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+  .stat b { display:block; font-size:20px; }
+  .stat span { font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="../index.html">🧪 DP A/B Study</a>
+    <nav class="site-nav"><a href="index.html">参加者フロー</a></nav>
+  </div>
+</header>
+
+<div class="container">
+  <h1>A/Bテスト 結果ダッシュボード</h1>
+  <div class="notice">
+    ⚠ これは研究手法の<strong>サンプル</strong>です。データはこの端末（localStorage）内の匿名記録のみ。
+    実運用では群間の独立性確保・サンプルサイズ（検出力）設計・多重比較の補正・倫理審査などが別途必要です。
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <button class="btn btn--primary" onclick="DASH.simulate()">擬似回答を生成</button>
+      <label style="margin:0;font-weight:400;">各群
+        <input type="number" id="nper" value="200" min="10" max="5000"> 人</label>
+      <span class="pill" id="effect-pill">効果量プリセット: 中〜大</span>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="DASH.exportCSV()">CSVエクスポート</button>
+      <button class="btn" onclick="DASH.exportJSON()">JSONエクスポート</button>
+      <button class="btn btn--ghost" onclick="DASH.reset()">全データ削除</button>
+    </div>
+    <div class="stat-grid" id="overview"></div>
+  </div>
+
+  <div id="scenarios"></div>
+
+  <div class="card">
+    <h2>読み方</h2>
+    <p class="small muted">
+      各シナリオで、参加者は <span class="arm-badge control">対照群（公正なUI）</span> か
+      <span class="arm-badge treatment">介入群（ダークパターンUI）</span> にランダム割付されます。
+      バーは「業者に有利だが本人が意図しなかった可能性の高い選択」の発生率です。
+      <strong>リフト</strong>＝介入率−対照率、<strong>p値</strong>は2比率z検定（両側）。p&lt;.05 で統計的に有意（赤）と判定します。
+      ②カートでは平均購入金額の差も Welch の t 検定で併記します。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">A/B実験ハーネス（研究・教育用サンプル）／ すべて架空のデータです。</footer>
+
+<script src="ab.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DASH = {
+    simulate: function () {
+      var n = parseInt(document.getElementById("nper").value, 10) || 200;
+      n = Math.max(10, Math.min(5000, n));
+      AB.simulate(n);
+      DASH.render();
+    },
+    reset: function () {
+      if (confirm("保存されている全ての回答データを削除します。よろしいですか？")) {
+        AB.clearAll(); DASH.render();
+      }
+    },
+    exportCSV: function () {
+      var rows = AB.loadEvents();
+      if (!rows.length) { alert("データがありません。"); return; }
+      var cols = ["participantId","scenario","variant","choice","outcomeBinary","amount","timeMs","synthetic","ts"];
+      var csv = cols.join(",") + "\n" + rows.map(function (r) {
+        return cols.map(function (c) {
+          var v = r[c] == null ? "" : String(r[c]);
+          return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+        }).join(",");
+      }).join("\n");
+      download("dp_ab_events.csv", "text/csv", csv);
+    },
+    exportJSON: function () {
+      var rows = AB.loadEvents();
+      if (!rows.length) { alert("データがありません。"); return; }
+      download("dp_ab_events.json", "application/json", JSON.stringify(rows, null, 2));
+    },
+
+    render: function () {
+      var events = AB.loadEvents();
+      var total = events.length;
+      var real = events.filter(function (e) { return !e.synthetic; }).length;
+      var ov = document.getElementById("overview");
+      ov.innerHTML =
+        stat(total, "総回答数") +
+        stat(real, "うち実参加者") +
+        stat(total - real, "うち擬似生成") +
+        stat(new Set(events.map(function (e) { return e.participantId; })).size, "参加者数");
+
+      var host = document.getElementById("scenarios");
+      host.innerHTML = "";
+      Object.keys(AB.SCENARIOS).forEach(function (sid) {
+        host.appendChild(scenarioCard(sid));
+      });
+    }
+  };
+
+  function stat(v, label) {
+    return '<div class="stat"><b>' + v + '</b><span>' + label + '</span></div>';
+  }
+
+  function scenarioCard(sid) {
+    var sc = AB.SCENARIOS[sid];
+    var s = AB.summarize(sid);
+    var t = s.test;
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var labels = { optin: "① 会員登録の同意", addon: "② カートのオプション", cookie: "③ Cookie同意" };
+    var head = "<h2>" + labels[sid] + "　<span class='pill'>" + sc.pattern + "</span></h2>" +
+      "<p class='small muted'>アウトカム: " + sc.outcomeLabel +
+      "　／　<a href='../" + sc.ref + "' target='_blank'>該当する実例ページ ↗</a></p>";
+
+    if (!t) {
+      card.innerHTML = head + "<p class='muted small'>データがありません。「擬似回答を生成」か参加者フローで回答を集めてください。</p>";
+      return card;
+    }
+
+    var maxRate = Math.max(t.p1, t.p2, 0.01);
+    var bars =
+      bar("control", "対照群（公正）", t.p1, t.n1, maxRate) +
+      bar("treatment", "介入群(ダーク)", t.p2, t.n2, maxRate);
+
+    var sig = t.significant
+      ? "<span class='sig yes'>有意 (p" + (t.pValue < 0.001 ? "<.001" : "=" + t.pValue.toFixed(3)) + ")</span>"
+      : "<span class='sig no'>有意差なし (p=" + t.pValue.toFixed(3) + ")</span>";
+
+    var stats =
+      "<table class='res-table'>" +
+      "<tr><th>指標</th><th>値</th></tr>" +
+      "<tr><td>対照群 率 (x/n)</td><td>" + AB.pct(t.p1) + " (" + t.x1 + "/" + t.n1 + ")</td></tr>" +
+      "<tr><td>介入群 率 (x/n)</td><td>" + AB.pct(t.p2) + " (" + t.x2 + "/" + t.n2 + ")</td></tr>" +
+      "<tr><td>リフト（介入−対照）</td><td><strong>" + (t.diff >= 0 ? "+" : "") + AB.pct(t.diff) + "</strong></td></tr>" +
+      "<tr><td>相対リスク</td><td>" + (t.relRisk == null ? "—" : t.relRisk.toFixed(2) + "倍") + "</td></tr>" +
+      "<tr><td>z 値</td><td>" + t.z.toFixed(3) + "</td></tr>" +
+      "<tr><td>p 値（両側）</td><td>" + sig + "</td></tr>" +
+      "<tr><td>差の95%信頼区間</td><td class='ci'>[" + AB.pct(t.ci95[0]) + ", " + AB.pct(t.ci95[1]) + "]</td></tr>" +
+      "</table>";
+
+    var amt = "";
+    if (s.amountTest) {
+      var a = s.amountTest;
+      amt = "<p class='small' style='margin-top:12px;'><strong>平均購入金額（連続指標・Welch t）:</strong> " +
+        "対照 ¥" + Math.round(a.meanA).toLocaleString() + " → 介入 ¥" + Math.round(a.meanB).toLocaleString() +
+        "　差 ¥" + Math.round(a.diff).toLocaleString() +
+        "　(t=" + a.t.toFixed(2) + ", p" + (a.pValue < 0.001 ? "<.001" : "=" + a.pValue.toFixed(3)) + ", " +
+        (a.significant ? "有意" : "有意差なし") + ")</p>";
+    }
+
+    card.innerHTML = head + bars + stats + amt;
+    return card;
+  }
+
+  function bar(cls, label, rate, n, maxRate) {
+    var w = Math.round((rate / maxRate) * 100);
+    return "<div class='barwrap'>" +
+      "<div>" + label + " <span class='tiny muted'>n=" + n + "</span></div>" +
+      "<div class='bar " + cls + "'><i style='width:" + w + "%'></i></div>" +
+      "<div style='text-align:right'><strong>" + AB.pct(rate) + "</strong></div>" +
+      "</div>";
+  }
+
+  function download(name, mime, text) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  window.DASH = DASH;
+  DASH.render();
+})();
+</script>
+</body>
+</html>

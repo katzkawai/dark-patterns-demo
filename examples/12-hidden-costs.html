@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyTrip — 航空券予約</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">✈ SkyTrip</a>
+    <nav class="site-nav"><a href="#">航空券</a><a href="#">ホテル</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="flow-steps">
+    <span class="on">①便を選ぶ</span> ›
+    <span class="on">②オプション</span> ›
+    <span class="on">③お支払い</span>
+  </div>
+
+  <div class="card">
+    <h1>ご予約内容の確認</h1>
+    <p class="muted small">東京 (HND) → 福岡 (FUK) ／ 6月20日 08:15発</p>
+
+    <div class="price-row"><span>航空券（おとな1名）</span><span>¥6,800</span></div>
+    <p class="small muted" style="margin:4px 0 0;">表示中の運賃でご予約いただけます。</p>
+
+    <button class="btn btn--primary btn--block btn--lg" style="margin-top:18px;" onclick="goPay()">
+      この内容で予約に進む
+    </button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">最安値保証・今だけ¥6,800〜</p>
+  </div>
+</div>
+
+<!-- 最終支払い画面（「予約に進む」で初めて表示） -->
+<div class="container container--narrow" id="payStep" style="display:none;">
+  <div class="flow-steps">
+    <span>①便を選ぶ</span> › <span>②オプション</span> › <span class="on">③お支払い</span>
+  </div>
+  <div class="card">
+    <h1>お支払い</h1>
+
+    <div class="price-row"><span>航空券（おとな1名）</span><span>¥6,800</span></div>
+
+    <div data-dp="隠れたコスト" data-dp-note="最初の画面では一切示されず、最終段階で初めて加算される追加費用">
+      <div class="price-row"><span>発券手数料</span><span>¥1,200</span></div>
+      <div class="price-row"><span>座席指定・システム利用料</span><span>¥990</span></div>
+      <div class="price-row"><span>支払手数料（クレジット）</span><span>¥440</span></div>
+    </div>
+
+    <div class="price-row price-row--total">
+      <span>お支払い合計</span><span>¥9,430</span>
+    </div>
+    <p class="tiny muted dp-only">
+      ▲ 当初表示の ¥6,800 から実質 +38%。比較検討の段階では合計額が分からない。
+    </p>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:18px;">¥9,430 を支払う</button>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ SkyTrip is a fictional service.</footer>
+
+<script>
+  function goPay() {
+    document.querySelectorAll('.container--narrow')[0].style.display = 'none';
+    document.getElementById('payStep').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  window.DP_INFO = {
+    type: "こっそり (Sneaking)",
+    title: "隠れたコスト（ドリップ・プライシング）",
+    techniques: ["隠れたコスト", "誤解を招く価格表示"],
+    why: "比較検討の段階では魅力的な低価格だけを見せ、引き返しにくい最終段階で手数料を次々と上乗せする。利用者は『ここまで入力したのだから』というサンクコスト心理で離脱しづらく、結果的に他社比較が無効化される。",
+    alternative: "手数料・税を含む総額を最初の一覧・比較段階から明示する（総額表示）。追加費用は発生条件とともに早期に提示する。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

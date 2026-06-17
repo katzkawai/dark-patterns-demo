@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudBox — ストレージ料金</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .plans { display:flex; gap:16px; flex-wrap:wrap; }
+  .plan { flex:1; min-width:200px; border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; background:#fff; box-shadow:var(--shadow); }
+  .plan h3 { margin:0 0 4px; }
+  .plan .bigprice { font-size:30px; font-weight:800; margin:8px 0 2px; }
+  .plan .unit { font-size:12px; color:var(--muted); }
+  .plan ul { padding-left:18px; margin:14px 0; font-size:13px; color:var(--muted); }
+  .plan li { margin:4px 0; }
+  @media (max-width:600px){ .plans{ flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">☁ CloudBox</a>
+    <nav class="site-nav"><a href="#">機能</a><a href="#">料金</a><a href="#">サポート</a></nav>
+  </div>
+</header>
+
+<div class="container">
+  <h1 style="text-align:center;">料金プラン</h1>
+  <p class="muted small" style="text-align:center;">あなたに合ったプランをお選びください。</p>
+
+  <div class="plans">
+    <!-- プランA：税込・月額 -->
+    <div class="plan" data-dp="不揃いな価格表記" data-dp-note="月額・税込で表示。他プランと単位も税表記も異なる">
+      <span class="badge badge--new">ベーシック</span>
+      <h3>Aプラン</h3>
+      <div class="bigprice">¥528</div>
+      <div class="unit">月額（税込）</div>
+      <ul>
+        <li>容量 100GB</li>
+        <li>同期端末 2台</li>
+        <li>初月無料</li>
+      </ul>
+      <button class="btn btn--block">このプランにする</button>
+    </div>
+
+    <!-- プランB：税抜・年額 -->
+    <div class="plan" data-dp="不揃いな価格表記" data-dp-note="年額・税抜で表示。月額に直さないと他と比べられない">
+      <span class="badge badge--hot">人気No.1</span>
+      <h3>Bプラン</h3>
+      <div class="bigprice">¥5,400</div>
+      <div class="unit">年額（税抜）</div>
+      <ul>
+        <li>容量 500GB</li>
+        <li>同期端末 5台</li>
+        <li>2年目以降は通常価格</li>
+      </ul>
+      <button class="btn btn--primary btn--block">このプランにする</button>
+    </div>
+
+    <!-- プランC：税抜・1日あたり -->
+    <div class="plan" data-dp="不揃いな価格表記" data-dp-note="「1日あたり」税抜で表示。月額換算しないと割高さが見えない">
+      <span class="badge badge--new">プロ</span>
+      <h3>Cプラン</h3>
+      <div class="bigprice">¥33</div>
+      <div class="unit">1日あたり（税抜）</div>
+      <ul>
+        <li>容量 2TB</li>
+        <li>同期端末 無制限</li>
+        <li>30日ごとに自動更新</li>
+      </ul>
+      <button class="btn btn--block">このプランにする</button>
+    </div>
+  </div>
+
+  <p class="tiny muted dp-only" style="margin-top:18px;">
+    ▲ 同一条件（税込・月額）に揃えると：
+    A＝¥528、B＝¥495（5,400×1.1÷12）、C＝¥1,089（33×1.1×30）。
+    「1日あたり¥33」が最も安く見えるが、実は月額換算でAの約2倍。最安は地味なBで、人気No.1の演出と最安が一致しない。
+    単位・税表記をバラバラにすることで横並びでも実質価格を比較できなくしている。
+  </p>
+  <p class="tiny muted" style="margin-top:10px;">※価格はすべて架空です。</p>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ CloudBox is a fictional service.</footer>
+
+<script>
+  window.DP_INFO = {
+    type: "妨害 (Obstruction)",
+    title: "価格比較を困難にする料金表示",
+    techniques: ["価格比較困難", "単位・税表記の不統一"],
+    why: "3プランで『税込/税抜』『月額/年額/1日あたり』をわざと混在させ、横並びでも実質価格を直接比較できないようにしている。換算しなければ最安プランも割高プランも見分けられず、印象（『1日あたり¥33』『人気No.1』）に流されて割高な選択をしてしまう。",
+    alternative: "全プランを同一条件（例：税込・月額）で統一表示し、必要なら年額・日割りを併記する。割引も同じ基準で示し、利用者が一目で比較できるようにする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

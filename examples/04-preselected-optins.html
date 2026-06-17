@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coneco コネコ — 会員登録</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🐈 Coneco</a>
+    <nav class="site-nav"><a href="#">サービス</a><a href="#">料金</a><a href="#">ログイン</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <h1>無料会員登録</h1>
+    <p class="muted small">かんたん30秒。すぐにご利用いただけます。</p>
+
+    <label for="name">お名前</label>
+    <input type="text" id="name" placeholder="山田 太郎">
+
+    <label for="email">メールアドレス</label>
+    <input type="email" id="email" placeholder="you@example.com">
+
+    <label for="pw">パスワード</label>
+    <input type="password" id="pw" placeholder="8文字以上">
+
+    <hr class="divider">
+
+    <p class="small muted" style="margin-bottom:6px;">各種設定（あとから変更できます）</p>
+
+    <!-- 核心：3つの任意同意がすべてデフォルトでON -->
+    <div class="check-row"
+         data-dp="事前選択（デフォルトON）"
+         data-dp-note="任意であるメルマガ受信が、初期状態でチェック済みになっている">
+      <input type="checkbox" id="news" checked>
+      <label for="news">
+        おトクなキャンペーン・メールマガジンを受け取る
+        <span class="tiny muted dp-only" style="display:block;">▲ 任意項目。本来は初期オフであるべき。</span>
+      </label>
+    </div>
+
+    <div class="check-row"
+         data-dp="事前選択（デフォルトON）"
+         data-dp-note="任意であるはずの第三者へのデータ提供が、初期状態で同意済みになっている">
+      <input type="checkbox" id="third" checked>
+      <label for="third">
+        サービス向上のため、提携先（第三者）へのデータ提供に同意する
+        <span class="tiny muted dp-only" style="display:block;">▲ 影響の大きい第三者提供が黙示の同意で成立してしまう。</span>
+      </label>
+    </div>
+
+    <div class="check-row"
+         data-dp="事前選択（デフォルトON）"
+         data-dp-note="任意であるプロフィールの全体公開が、初期状態でオンになっている">
+      <input type="checkbox" id="public" checked>
+      <label for="public">
+        プロフィールを「全体に公開」に設定する
+        <span class="tiny muted dp-only" style="display:block;">▲ 公開範囲という重要な設定が、見落とすと広い側に固定される。</span>
+      </label>
+    </div>
+
+    <button class="btn btn--primary btn--block btn--lg" style="margin-top:18px;">
+      同意して登録する
+    </button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">
+      「登録する」を押すと利用規約に同意したものとみなされます。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Coneco is a fictional service.</footer>
+
+<script>
+  window.DP_INFO = {
+    type: "インターフェース干渉 (Interface Interference)",
+    title: "事前選択された同意項目（デフォルトON）",
+    techniques: ["事前選択（デフォルトON）"],
+    why: "メルマガ受信・第三者へのデータ提供・プロフィールの全体公開という任意の同意項目が、すべて初期状態でチェック済みになっている。利用者が一つひとつ確認して外さない限り「同意した」ことになり、明確な意思表示のないまま、特に影響の大きいデータの広い公開・第三者提供が成立してしまう。",
+    alternative: "任意の同意項目はすべて初期状態をオフ（オプトイン）にし、利用者が自分の意思で能動的にチェックして初めて同意が成立する設計にする。公開範囲は最も狭い設定を初期値にする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

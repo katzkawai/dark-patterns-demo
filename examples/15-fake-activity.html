@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumio — レザートートバッグ</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  /* 偽アクティビティ通知トースト（左下） */
+  .activity-toast {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9000;
+    max-width: 300px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .activity-toast.show { opacity: 1; transform: translateY(0); }
+  .activity-toast__avatar {
+    width: 34px; height: 34px; border-radius: 999px; flex: none;
+    background: linear-gradient(135deg,#cbd5e0,#a0aec0);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; color:#fff; font-size:13px;
+  }
+  .activity-toast__time { color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🍃 Lumio</a>
+    <nav class="site-nav"><a href="#">レディース</a><a href="#">メンズ</a><a href="#">カート</a></nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">👜</div>
+      <div class="product__info">
+        <span class="badge badge--hot">残りわずか</span>
+        <h1 style="margin:10px 0 6px;">本革レザートートバッグ A4対応</h1>
+        <p class="small muted">Lumio Craft / イタリアンレザー</p>
+        <p><span class="stars">★★★★★</span> <span class="small muted">4.8（126件）</span></p>
+        <p class="price">¥12,800 <span class="price__strike">¥18,000</span></p>
+        <button class="btn btn--accent btn--block btn--lg" style="margin-top:14px;">カートに入れる</button>
+        <p class="tiny muted" style="text-align:center;margin-top:8px;">本日中の注文で最短翌日お届け</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">商品説明</h2>
+    <p class="small">使うほどに味わいが増す本革を贅沢に使用。A4書類やノートPCも収まる大容量サイズで、通勤からお出かけまで活躍します。</p>
+  </div>
+</div>
+
+<!-- 偽の購入通知トースト（JSで生成） -->
+<div class="activity-toast" id="toast"
+     data-dp="偽のアクティビティ通知"
+     data-dp-note="氏名イニシャル・地名・経過時間をランダム生成して表示。実購入データではない">
+  <div class="activity-toast__avatar" id="toastAvatar">S</div>
+  <div>
+    <div id="toastText"><strong>東京都</strong> の S.T さんが購入しました</div>
+    <div class="activity-toast__time" id="toastTime">3分前</div>
+  </div>
+</div>
+
+<p class="tiny muted dp-only" style="position:fixed;left:16px;bottom:90px;z-index:9001;max-width:300px;background:#1a202c;color:#cbd5e0;padding:8px 10px;border-radius:8px;">
+  ▲ これらの通知は実在の購入データではなく、地名・氏名イニシャル・「○分前」をJSでランダム生成して表示しているだけ。
+</p>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Lumio is a fictional service.</footer>
+
+<script>
+  var PREFS = ["東京都","大阪府","神奈川県","愛知県","福岡県","北海道","埼玉県","兵庫県","京都府","広島県"];
+  var INITIALS = ["A","K","M","T","S","Y","H","N","R","E","I","O"];
+  function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function makeNotice(){
+    var pref = rand(PREFS);
+    var first = rand(INITIALS), last = rand(INITIALS);
+    var mins = Math.floor(Math.random()*14)+1;
+    document.getElementById('toastAvatar').textContent = first;
+    document.getElementById('toastText').innerHTML =
+      '<strong>'+pref+'</strong> の '+first+'.'+last+' さんが購入しました';
+    document.getElementById('toastTime').textContent = mins+'分前';
+  }
+  var toast = document.getElementById('toast');
+  function cycle(){
+    makeNotice();
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 4000);
+    setTimeout(cycle, 6500);
+  }
+  setTimeout(cycle, 1500);
+
+  window.DP_INFO = {
+    type: "社会的証明 (Social Proof)",
+    title: "アクティビティメッセージ（偽の購入通知）",
+    techniques: ["アクティビティメッセージ", "捏造された社会的証明", "緊急性の演出"],
+    why: "実在しない・検証不能な購入実績を地名や氏名イニシャルとともに次々表示し、『他人も買っている』という社会的証明で購入を急がせる。データは実際の購入に基づかずランダム生成されたものである。",
+    alternative: "表示するなら実データに基づく集計（例：直近の購入件数）のみとし、捏造した個別通知は使わない。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

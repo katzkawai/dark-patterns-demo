@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダークパターン実例集 — 行動マーケティング研究用</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .hero { background: #1a202c; color: #fff; padding: 40px 20px; }
+  .hero__inner { max-width: 980px; margin: 0 auto; }
+  .hero h1 { font-size: 28px; margin: 0 0 10px; }
+  .hero p { color: #cbd5e0; margin: 0 0 6px; max-width: 720px; }
+  .disclaimer {
+    background: #fffaf0; border: 1px solid #fbd38d; color: #744210;
+    border-radius: 10px; padding: 14px 18px; font-size: 13px;
+    max-width: 980px; margin: 20px auto 0;
+  }
+  .cat { margin-top: 36px; }
+  .cat__head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  .cat__num { font-size: 26px; font-weight: 800; color: var(--brand); }
+  .cat__en { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+  .ex {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px; text-decoration: none; color: var(--text);
+    box-shadow: var(--shadow); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .ex:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+  .ex__tag { font-size: 11px; font-weight: 700; color: var(--accent); }
+  .ex__title { font-size: 16px; font-weight: 700; margin: 4px 0 6px; }
+  .ex__desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .ex__no { float: right; color: var(--border); font-weight: 800; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero__inner">
+    <h1>🕳 ダークパターン実例集</h1>
+    <p>NDDA（<a href="https://www.ndda.net/about-dark-pattern/" style="color:#90cdf4;">about-dark-pattern</a>）の<strong>7類型</strong>を、実際に体験できるWeb UIとして再現した行動マーケティング研究・教育用の教材です。</p>
+    <p>各ページは一見ふつうのサイトに見えます。右上の <strong>「🔍 種明かし」</strong> ボタンで、どの手口がどこに仕込まれているか・なぜ問題か・健全な代替案を確認できます。</p>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠ <strong>免責:</strong> 本サイトのすべての企業名・商品・人物・口コミ・数値は架空であり、実在のサービスとは一切関係ありません。ダークパターンを推奨する目的ではなく、それを<strong>見抜き・防ぐ</strong>ための研究・教育を目的に再現しています。
+</div>
+
+<div class="container">
+
+  <a class="ex" href="experiment/index.html" style="display:block;border:2px solid var(--brand);background:#ebf8ff;margin-bottom:28px;">
+    <div class="ex__tag" style="color:var(--brand);">🧪 A/Bテスト実験</div>
+    <div class="ex__title" style="font-size:18px;">ダークパターンは「不用意な選択」を増やすのか？ — A/B実験を試す</div>
+    <p class="ex__desc">公正なUI（対照群）とダークパターンUI（介入群）に参加者をランダム割付し、選択の差を2比率z検定で検証するサンプル実験。擬似回答生成つき。<strong>参加者フロー →</strong>　／　<a href="experiment/results.html">結果ダッシュボード →</a></p>
+  </a>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">1</span><h2 style="margin:0;">行為の強制</h2><span class="cat__en">Forced Action</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/01-forced-marketing-consent.html"><span class="ex__no">01</span><div class="ex__tag">行為の強制</div><div class="ex__title">マーケ同意の強制</div><p class="ex__desc">不要なマーケティング利用同意を必須にし、外すと購入できない。</p></a>
+      <a class="ex" href="examples/02-forced-contacts-access.html"><span class="ex__no">02</span><div class="ex__tag">行為の強制</div><div class="ex__title">連絡先アクセスの強制</div><p class="ex__desc">許可しないと先に進めず、拒否導線が隠されている。</p></a>
+      <a class="ex" href="examples/03-gamified-disclosure.html"><span class="ex__no">03</span><div class="ex__tag">行為の強制</div><div class="ex__title">ゲーム化した開示強制</div><p class="ex__desc">報酬を餌に不要な機微情報の入力を誘導する。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">2</span><h2 style="margin:0;">インターフェース干渉</h2><span class="cat__en">Interface Interference</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/04-preselected-optins.html"><span class="ex__no">04</span><div class="ex__tag">インターフェース干渉</div><div class="ex__title">事前選択（デフォルトON）</div><p class="ex__desc">同意チェックが初期状態でオンになっている。</p></a>
+      <a class="ex" href="examples/05-false-hierarchy.html"><span class="ex__no">05</span><div class="ex__tag">インターフェース干渉</div><div class="ex__title">偽の階層構造</div><p class="ex__desc">同意は派手な大ボタン、拒否は灰色の極小リンク。</p></a>
+      <a class="ex" href="examples/06-trick-question.html"><span class="ex__no">06</span><div class="ex__tag">インターフェース干渉</div><div class="ex__title">ひっかけの質問</div><p class="ex__desc">二重否定と誤認させる価格表示で逆の選択へ誘導。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">3</span><h2 style="margin:0;">執拗な繰り返し</h2><span class="cat__en">Nagging</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/07-push-nagging.html"><span class="ex__no">07</span><div class="ex__tag">執拗な繰り返し</div><div class="ex__title">通知ONの繰り返し要請</div><p class="ex__desc">「はい」「また後で」だけで、完全拒否ができない。</p></a>
+      <a class="ex" href="examples/08-upgrade-nagging.html"><span class="ex__no">08</span><div class="ex__tag">執拗な繰り返し</div><div class="ex__title">アップグレード勧誘の反復</div><p class="ex__desc">操作のたびに有料勧誘モーダルが再表示される。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">4</span><h2 style="margin:0;">妨害</h2><span class="cat__en">Obstruction</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/09-hard-to-cancel.html"><span class="ex__no">09</span><div class="ex__tag">妨害</div><div class="ex__title">解約しにくい</div><p class="ex__desc">引き止めの多段フロー＋電話のみ受付で解約困難。</p></a>
+      <a class="ex" href="examples/10-price-comparison-block.html"><span class="ex__no">10</span><div class="ex__tag">妨害</div><div class="ex__title">価格比較困難</div><p class="ex__desc">税込/税抜・月額/年額を混在させ比較させない。</p></a>
+      <a class="ex" href="examples/11-roach-motel-account.html"><span class="ex__no">11</span><div class="ex__tag">妨害</div><div class="ex__title">不滅アカウント</div><p class="ex__desc">登録は一瞬なのに退会導線が見つからない。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">5</span><h2 style="margin:0;">こっそり</h2><span class="cat__en">Sneaking</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/12-hidden-costs.html"><span class="ex__no">12</span><div class="ex__tag">こっそり</div><div class="ex__title">隠れたコスト</div><p class="ex__desc">手数料を最終段階で初めて加算表示する。</p></a>
+      <a class="ex" href="examples/13-sneak-into-basket.html"><span class="ex__no">13</span><div class="ex__tag">こっそり</div><div class="ex__title">こっそりカートへ</div><p class="ex__desc">保証・オプションが既定でカートに入っている。</p></a>
+      <a class="ex" href="examples/14-hidden-subscription.html"><span class="ex__no">14</span><div class="ex__tag">こっそり</div><div class="ex__title">隠れた定期購入</div><p class="ex__desc">「無料」の裏に小さく自動有料継続の注記。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">6</span><h2 style="margin:0;">社会的証明</h2><span class="cat__en">Social Proof</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/15-fake-activity.html"><span class="ex__no">15</span><div class="ex__tag">社会的証明</div><div class="ex__title">偽のアクティビティ通知</div><p class="ex__desc">「◯◯さんが今購入」風の捏造通知を連発。</p></a>
+      <a class="ex" href="examples/16-fake-reviews.html"><span class="ex__no">16</span><div class="ex__tag">社会的証明</div><div class="ex__title">嘘の口コミ</div><p class="ex__desc">同一日付・酷似文体の★5サクラレビュー。</p></a>
+      <a class="ex" href="examples/17-others-viewing.html"><span class="ex__no">17</span><div class="ex__tag">社会的証明</div><div class="ex__title">他にも検討中の人がいる</div><p class="ex__desc">閲覧者数・検討者数を煽り、即決を迫る。</p></a>
+    </div>
+  </div>
+
+  <div class="cat">
+    <div class="cat__head"><span class="cat__num">7</span><h2 style="margin:0;">緊急性</h2><span class="cat__en">Urgency</span></div>
+    <div class="grid">
+      <a class="ex" href="examples/18-countdown-timer.html"><span class="ex__no">18</span><div class="ex__tag">緊急性</div><div class="ex__title">カウントダウンタイマー</div><p class="ex__desc">リロードすると復活する偽の締切タイマー。</p></a>
+      <a class="ex" href="examples/19-low-stock.html"><span class="ex__no">19</span><div class="ex__tag">緊急性</div><div class="ex__title">在庫僅か</div><p class="ex__desc">根拠なく変動する「残りわずか」表示で煽る。</p></a>
+      <a class="ex" href="examples/20-fake-deadline.html"><span class="ex__no">20</span><div class="ex__tag">緊急性</div><div class="ex__title">毎日続く「本日限り」</div><p class="ex__desc">締切日に常に当日が入り、実際は延々と続く。</p></a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  ダークパターン実例集（行動マーケティング研究・教育用）／ 参考: <a href="https://www.ndda.net/about-dark-pattern/">NDDA — ダークパターンとは</a><br>
+  本サイトの内容はすべて架空であり、実在のサービス・企業・人物とは関係ありません。
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlow — オンラインメモ</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  .editor { min-height:180px; border:1px solid var(--border); border-radius:8px;
+    padding:14px; background:#fff; font-size:15px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .modal-mask {
+    position:fixed; inset:0; background:rgba(0,0,0,0.45);
+    display:none; align-items:center; justify-content:center; z-index:9000; padding:20px;
+  }
+  .modal-mask.open { display:flex; }
+  .modal {
+    position:relative; background:#fff; border-radius:14px; max-width:380px; width:100%;
+    padding:30px 24px 24px; box-shadow:0 12px 40px rgba(0,0,0,0.3); text-align:center;
+  }
+  /* 分かりにくい閉じるボタン：極小・薄色・隅 */
+  .modal__x {
+    position:absolute; top:8px; right:10px; background:none; border:none;
+    color:#cbd5e0; font-size:13px; cursor:pointer; line-height:1; padding:2px;
+  }
+  .modal .crown { font-size:40px; }
+  .modal h2 { font-size:20px; margin:8px 0 6px; }
+  .feat { text-align:left; font-size:13px; color:var(--muted); margin:12px 0; }
+  .feat li { margin:4px 0; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">📝 NoteFlow</a>
+    <nav class="site-nav"><a href="#">マイメモ</a><a href="#">共有</a><a href="#">設定</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card">
+    <h1>無題のメモ</h1>
+    <div class="toolbar">
+      <button class="btn" onclick="action()">B</button>
+      <button class="btn" onclick="action()">I</button>
+      <button class="btn" onclick="action()">• リスト</button>
+      <button class="btn" onclick="action()">🖼 画像</button>
+      <button class="btn btn--primary" onclick="action()">保存</button>
+    </div>
+    <div class="editor" contenteditable="true">ここにメモを入力できます。ボタンを押すたびにアップグレード勧誘が割り込みます…</div>
+    <p class="small muted" style="margin-top:12px;">無料プラン：メモ3件まで／月。</p>
+  </div>
+</div>
+
+<!-- 操作のたびに再表示されるアップグレード勧誘 -->
+<div class="modal-mask" id="mask">
+  <div class="modal" data-dp="反復するアップグレード勧誘" data-dp-note="×で閉じても、画面内のボタンを押すたびに再出現する">
+    <button class="modal__x" data-dp="分かりにくい閉じるボタン" data-dp-note="極小・薄いグレー・隅に配置され、見つけにくい" onclick="closeModal()">閉じる</button>
+    <div class="crown">👑</div>
+    <h2>プレミアムにアップグレード</h2>
+    <p class="small muted">いまの作業、プレミアムならもっと快適に。</p>
+    <ul class="feat">
+      <li>✔ メモ無制限</li>
+      <li>✔ 画像・ファイル添付</li>
+      <li>✔ バージョン履歴の復元</li>
+    </ul>
+    <button class="btn btn--accent btn--block btn--lg" onclick="closeModal()">月額¥600でアップグレード</button>
+    <p class="tiny muted dp-only" style="margin-top:10px;">
+      ▲ 通常操作（保存・装飾など）の動線上に勧誘を割り込ませ、閉じても繰り返し出すことで作業を妨げ、根負けによる課金を狙う。
+    </p>
+    <p class="tiny muted dp-only" id="popCount" style="margin-top:4px;"></p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ NoteFlow is a fictional service.</footer>
+
+<script>
+  var popTimes = 0;
+  function updateCount() {
+    var el = document.getElementById('popCount');
+    if (el) el.textContent = '▲ この勧誘の表示回数：' + popTimes + ' 回';
+  }
+  // ツールバーのどのボタンを押しても勧誘が再出現する
+  function action() {
+    popTimes++;
+    updateCount();
+    document.getElementById('mask').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('mask').classList.remove('open');
+  }
+  updateCount();
+
+  window.DP_INFO = {
+    type: "執拗な繰り返し (Nagging)",
+    title: "操作のたびに割り込むアップグレード勧誘",
+    techniques: ["繰り返しのアップグレード勧誘", "分かりにくい閉じるボタン"],
+    why: "保存や装飾といった通常操作の動線上に勧誘モーダルを割り込ませ、閉じても次の操作で必ず再出現させる。閉じるボタンも極小・薄色で見つけにくく、作業の妨げと根負けによる課金を意図的に誘う。",
+    alternative: "勧誘は頻度を制限し（例：今週は表示しない）、明確で押しやすい『閉じる』を用意する。一度閉じたら同一セッション中は再表示しない。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

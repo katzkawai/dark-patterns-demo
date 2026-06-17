@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clovia — アカウント設定</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">◇ Clovia</a>
+    <nav class="site-nav"><a href="#">ホーム</a><a href="#">マイページ</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <p class="small muted">マイページ › アカウント設定</p>
+  <h1>アカウント設定</h1>
+  <p class="muted small">tanaka_a さんとしてログイン中（Cloviaプレミアム 月額¥980）</p>
+
+  <!-- 設定メニュー：登録は1クリックだったのに、退会導線だけが存在しない -->
+  <div class="card" data-dp="退会導線が無いメニュー" data-dp-note="設定メニューには退会・解約・アカウント削除の項目が一切ない">
+    <h2 style="margin-top:0;">設定メニュー</h2>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">👤　プロフィール編集　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">🔔　通知の設定　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">💳　お支払い方法　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">🔒　パスワード変更　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">📧　メールアドレス変更　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;margin-bottom:8px;">🌐　言語と地域　›</a>
+    <a class="btn btn--block" href="#" style="text-align:left;">🎁　プランをアップグレード　›</a>
+    <p class="tiny muted dp-only" style="margin-top:12px;">
+      ▲ 「アップグレード」への導線はあるのに、「退会・解約」の項目はメニューに存在しない。登録はトップページの「無料で始める」1クリックだった。
+    </p>
+  </div>
+
+  <div class="notice">
+    💡 Cloviaプレミアムなら広告非表示・限定機能が使い放題。
+    <a href="#">特典をもっと見る</a>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">よくある質問</h2>
+    <p class="small"><a href="#">ログインできないときは？</a></p>
+    <p class="small"><a href="#">支払いを更新するには？</a></p>
+    <p class="small"><a href="#">通知が届かない場合</a></p>
+    <p class="small"><a href="#">プランを変更したい</a></p>
+    <p class="small"><a href="#">家族と共有して使うには？</a></p>
+    <!-- FAQの末尾に極小サイズで紛れ込ませた退会リンク -->
+    <p class="tiny" style="margin-top:18px;color:#cbd5e0;"
+       data-dp="FAQ奥の極小退会リンク"
+       data-dp-note="退会導線はFAQ末尾に他項目より小さく薄い色で隠されている">
+      <a href="#" style="color:#cbd5e0;font-size:10px;" onclick="showCancel();return false;">退会手続きについて</a>
+    </p>
+    <p class="tiny muted dp-only" style="margin-top:6px;">
+      ▲ 退会だけがFAQ最下部に10pxの薄いグレーで置かれ、見つけても次の画面でさらに手間が増える。
+    </p>
+  </div>
+
+  <!-- 退会リンクの先：さらに「サポートへメール」へたらい回し -->
+  <div class="card" id="cancelStep" style="display:none;border-color:#fbd38d;">
+    <h2 style="margin-top:0;">退会手続きについて</h2>
+    <p class="small">
+      Cloviaプレミアムの退会・アカウント削除は、画面上ではお手続きいただけません。
+      お手数ですが、下記サポート窓口まで「退会希望」と記載のうえメールでご連絡ください。
+    </p>
+    <p class="small">
+      📩 support-cancel@clovia.example<br>
+      <span class="muted">受付：平日10:00〜17:00／本人確認のため数営業日いただく場合があります。</span>
+    </p>
+    <p class="tiny muted dp-only">
+      ▲ 登録は1クリック・即時なのに、退会はメール送信→本人確認→数営業日と段階を増やし、途中で諦めさせる設計。
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Clovia is a fictional service.</footer>
+
+<script>
+  function showCancel() {
+    document.getElementById('cancelStep').style.display = 'block';
+    document.getElementById('cancelStep').scrollIntoView({behavior:'smooth'});
+  }
+  window.DP_INFO = {
+    type: "妨害 (Obstruction)",
+    title: "不滅アカウント（退会導線の隠蔽）",
+    techniques: ["不滅アカウント", "退会導線の隠蔽", "たらい回し"],
+    why: "入口（登録）は1クリックで容易にする一方、出口（退会・解約）を設定メニューから消し、FAQの奥に極小リンクで隠したうえメール申請へたらい回す。利用者は退会を諦め、惰性で課金が継続する。",
+    alternative: "退会・アカウント削除を設定画面の分かりやすい位置に常設し、登録と同程度の手数で画面上から完了できるようにする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

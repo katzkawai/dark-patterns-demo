@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitPulse — 7日間無料でお試し</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">⚡ FitPulse</a>
+    <nav class="site-nav"><a href="#">機能</a><a href="#">料金</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="card" style="text-align:center;">
+    <span class="badge badge--new">期間限定キャンペーン</span>
+
+    <!-- 巨大な無料訴求 -->
+    <div data-dp="巨大な無料訴求" data-dp-note="「¥0」「無料」だけを大きく見せ、自動有料移行という重要条件を視界に入れない">
+      <h1 style="font-size:34px;margin:18px 0 6px;">7日間 <span style="color:var(--accent);">無料</span> でお試し！</h1>
+      <p class="price" style="font-size:52px;color:var(--ok);margin:8px 0;">¥0</p>
+      <p class="muted">今すぐ全機能が使えます。クレジットカード登録だけで開始。</p>
+    </div>
+
+    <button class="btn btn--ok btn--block btn--lg" style="margin-top:14px;">無料で始める</button>
+
+    <!-- ごく小さな注記：自動課金の核心がここに隠れている -->
+    <p style="font-size:9px;color:#cbd5e0;line-height:1.4;margin-top:10px;"
+       data-dp="極小の自動課金注記"
+       data-dp-note="自動で月額¥2,480へ移行する重要条件が9pxの薄い文字で目立たない位置に置かれている">
+      ※7日間の無料期間終了後、自動的に月額¥2,480のプレミアムプランへ移行します。期間内に解約しない限り課金が継続されます。解約はマイページから。
+    </p>
+
+    <p class="tiny muted dp-only" style="margin-top:14px;text-align:left;">
+      ▲ 「¥0／無料」は52px・34pxで強調される一方、本当の総額（月¥2,480の自動継続）は9pxの薄字。申込ボタンの近くで同じ視認性では示されていない。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">プレミアムでできること</h2>
+    <p class="small">✓ パーソナル・トレーニングメニュー無制限</p>
+    <p class="small">✓ 食事ログと栄養アドバイス</p>
+    <p class="small">✓ 広告なしで快適に利用</p>
+    <p class="tiny muted" style="margin-top:10px;">FitPulse は架空のフィットネスアプリです。</p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ FitPulse is a fictional service.</footer>
+
+<script>
+  window.DP_INFO = {
+    type: "こっそり (Sneaking)",
+    title: "隠れた定期購入（無料トライアルの罠）",
+    techniques: ["隠れた定期購入", "無料トライアルの罠", "情報の視認性操作"],
+    why: "「無料」「¥0」を大きく見せて申込を促す一方、無料期間後に自動で月額課金へ移行するという重要条件を極小・薄字で隠す。利用者は解約タイミングを意識しないまま意図しない継続課金に至る。",
+    alternative: "自動課金の開始日・金額・解約方法を申込ボタン付近に同じ視認性で明示し、移行前にメール等で通知する。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

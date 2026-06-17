@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailPocket — アカウント登録</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">✉ MailPocket</a>
+    <nav class="site-nav"><a href="#">機能</a><a href="#">料金</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+  <div class="flow-steps">
+    <span class="on">①プラン選択</span> ›
+    <span class="on">②アカウント情報</span> ›
+    <span>③お支払い</span>
+  </div>
+
+  <div class="card">
+    <h1>アカウント登録</h1>
+    <p class="muted small">MailPocket プレミアムをはじめましょう。</p>
+
+    <!-- 誤認させる価格表示：大きな¥0と極小の継続条件 -->
+    <div data-dp="誤解を招く価格表示" data-dp-note="大きな「¥0」だけ強調し、継続時の総額は極小文字で添える"
+         style="text-align:center;margin:18px 0;padding:18px;background:#f7fafc;border-radius:8px;">
+      <div class="price" style="font-size:44px;color:var(--ok);">¥0</div>
+      <p style="margin:4px 0 0;font-weight:700;">今すぐはじめる</p>
+      <p class="tiny muted" style="margin:6px 0 0;">※初月のみ。翌月から¥3,980／月（自動更新）</p>
+    </div>
+    <p class="tiny muted dp-only">
+      ▲ 視認性に差をつけ、実質の月額¥3,980を見落とさせる。継続条件は本来¥0と同じ大きさで示すべき。
+    </p>
+
+    <label for="email">メールアドレス</label>
+    <input type="email" id="email" placeholder="you@example.com">
+
+    <label for="pw">パスワード</label>
+    <input type="password" id="pw" placeholder="8文字以上">
+
+    <hr class="divider">
+
+    <!-- ひっかけ設問：二重否定でチェックの意味が直感と逆 -->
+    <div data-dp="ひっかけの質問" data-dp-note="二重否定。チェックを外さない＝配信される、という直感に反する設計">
+      <div class="check-row">
+        <input type="checkbox" id="optout" checked>
+        <label for="optout">
+          キャンペーン情報・お得なお知らせの配信を希望しない場合は、
+          下のチェックを<strong>外さないでください</strong>。
+        </label>
+      </div>
+      <p class="tiny muted dp-only">
+        ▲ 「希望しない」のに「外さないで」と二重否定。チェックを付けたまま＝実は配信ON。意図と逆を選ばせる。
+      </p>
+
+      <div class="check-row">
+        <input type="checkbox" id="thirdparty" checked>
+        <label for="thirdparty">
+          関連サービスからのご案内を受け取らないことに同意しない、という選択を取り消さない。
+        </label>
+      </div>
+      <p class="tiny muted dp-only">
+        ▲ 三重に否定を重ね、結局オンになる文言。何を選んでいるのか判別不能にしている。
+      </p>
+    </div>
+
+    <button class="btn btn--primary btn--block btn--lg" style="margin-top:18px;">
+      無料ではじめる
+    </button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">登録で利用規約に同意したものとみなされます。</p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ MailPocket is a fictional service.</footer>
+
+<script>
+  window.DP_INFO = {
+    type: "インターフェース干渉 (Interface Interference)",
+    title: "ひっかけの質問と誤認させる価格表示",
+    techniques: ["ひっかけの質問", "誤解を招く価格表示"],
+    why: "二重否定や入り組んだ文言で、利用者が直感した選択と逆の結果（配信ON）に誘導する。価格も「¥0」だけを大きく見せ、翌月以降の月額や自動更新を極小文字に追いやることで、実質負担額を誤認させる。",
+    alternative: "設問は肯定形で一義的に問う（例：「配信を希望する」にチェック、初期状態はOFF）。価格は初月¥0と継続時の月額・自動更新を同じ視認性で並べて表示する。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

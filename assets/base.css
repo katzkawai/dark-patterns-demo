@@ -1,0 +1,228 @@
+/* =========================================================
+   base.css — 共通の「ふつうのサイト」風スタイル
+   ダークパターン実例集（研究・教育用）
+   ========================================================= */
+
+:root {
+  --brand: #2b6cb0;
+  --brand-dark: #234e7d;
+  --accent: #e53e3e;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --ok: #38a169;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); }
+
+/* ---- サイトヘッダ ---- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header__inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand-logo {
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--brand);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.site-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+.site-nav a { color: var(--muted); text-decoration: none; }
+
+/* ---- レイアウト ---- */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.container--narrow { max-width: 640px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+h1 { font-size: 24px; margin: 0 0 14px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 22px 0 12px; }
+h3 { font-size: 16px; margin: 16px 0 8px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.tiny { font-size: 11px; line-height: 1.5; }
+
+/* ---- ボタン ---- */
+.btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  background: #edf2f7;
+  color: var(--text);
+  transition: filter 0.15s ease;
+}
+.btn:hover { filter: brightness(0.97); }
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--accent { background: var(--accent); color: #fff; }
+.btn--ok { background: var(--ok); color: #fff; }
+.btn--ghost { background: transparent; color: var(--muted); }
+.btn--block { display: block; width: 100%; }
+.btn--lg { padding: 15px 26px; font-size: 17px; }
+.btn--link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+  padding: 6px;
+  font-size: 12px;
+}
+
+/* ---- フォーム ---- */
+label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="password"], input[type="number"], select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0;
+  font-weight: 400;
+}
+.check-row input { margin-top: 3px; }
+.check-row label { margin: 0; font-weight: 400; }
+
+/* ---- 商品・価格 ---- */
+.product {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.product__img {
+  width: 220px;
+  height: 220px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #cbd5e0, #a0aec0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  flex: none;
+}
+.product__info { flex: 1; min-width: 0; }
+.price { font-size: 28px; font-weight: 800; color: var(--text); }
+.price__strike { color: var(--muted); text-decoration: line-through; font-size: 17px; font-weight: 500; }
+.price-row { display: flex; justify-content: space-between; padding: 7px 0; }
+.price-row--total { border-top: 2px solid var(--border); margin-top: 8px; padding-top: 12px; font-weight: 800; font-size: 18px; }
+
+/* ---- バッジ・通知 ---- */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge--hot { background: #fff5f5; color: var(--accent); }
+.badge--new { background: #ebf8ff; color: var(--brand); }
+
+.banner {
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.banner--accent { background: var(--accent); }
+
+.divider { height: 1px; background: var(--border); margin: 18px 0; border: none; }
+
+.stars { color: #f6ad55; letter-spacing: 2px; }
+
+.flow-steps {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.flow-steps span { padding: 4px 0; }
+.flow-steps .on { color: var(--brand); font-weight: 700; }
+
+.notice {
+  background: #fffaf0;
+  border: 1px solid #fbd38d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin: 14px 0;
+}
+
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+@media (max-width: 600px) {
+  .product { flex-direction: column; }
+  .product__img { width: 100%; height: 180px; }
+}

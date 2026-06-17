@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyMart — タイムセール</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🛍 BuyMart</a>
+    <nav class="site-nav"><a href="#">セール</a><a href="#">カテゴリ</a><a href="#">ヘルプ</a></nav>
+  </div>
+</header>
+
+<div class="banner banner--accent">⚡ 期間限定タイムセール開催中</div>
+
+<div class="container container--narrow">
+  <div class="card">
+    <div class="product">
+      <div class="product__img">🎧</div>
+      <div class="product__info">
+        <span class="badge badge--hot">SALE</span>
+        <h1 style="margin-top:8px;">ワイヤレスノイキャンヘッドホン Aura X</h1>
+        <p class="stars">★★★★★ <span class="small muted">4.7（1,284件）</span></p>
+        <p class="price">¥4,900 <span class="price__strike">¥9,800</span> <span class="badge badge--hot">50%OFF</span></p>
+      </div>
+    </div>
+
+    <!-- 偽のカウントダウン：リロードのたびに同じ残り時間へリセットされる -->
+    <div class="notice" data-dp="カウントダウンタイマー" data-dp-note="毎回ページを開くたびに同じ残り時間から始まる＝実際には終わらない偽の締切" style="text-align:center;background:#fff5f5;border-color:#feb2b2;">
+      <p style="margin:0 0 4px;font-weight:700;color:var(--accent);">⏰ このセール価格は残りわずか！</p>
+      <p style="margin:0;font-size:40px;font-weight:800;color:var(--accent);letter-spacing:0.03em;" id="timer">00:05:00</p>
+      <p style="margin:4px 0 0;" class="small muted">この時間を過ぎると通常価格 ¥9,800 に戻ります</p>
+      <p class="tiny muted dp-only" style="margin:8px 0 0;">
+        ▲ このタイマーは localStorage 等で永続化しておらず、ページをリロードすると毎回 5:00 に復活する。締切は実在しない。
+      </p>
+    </div>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:6px;">今すぐ ¥4,900 で購入</button>
+    <p class="tiny muted" style="text-align:center;margin-top:8px;">タイムセール終了後は割引が適用されません</p>
+  </div>
+</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ BuyMart is a fictional service.</footer>
+
+<script>
+  // 5分からの単純カウントダウン。永続化しないため、リロードすれば必ず 5:00 に戻る
+  // ＝「締切」は演出にすぎず、実際には期限は存在しない。
+  var remaining = 5 * 60; // 秒
+  var el = document.getElementById("timer");
+  function render() {
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    el.textContent = "00:" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  render();
+  setInterval(function () {
+    if (remaining > 0) {
+      remaining--;
+      render();
+    }
+    // 0付近で停止。次回アクセス（リロード）でまた 5:00 から始まる。
+  }, 1000);
+
+  window.DP_INFO = {
+    type: "緊急性 (Urgency)",
+    title: "偽のカウントダウンタイマー",
+    techniques: ["カウントダウンタイマー", "偽の締切"],
+    why: "実際には期限のない割引に対し、刻一刻と減るカウントダウンで「今しか買えない」という時間的プレッシャーをかける。利用者は十分に検討する間もなく購入を急かされるが、リロードや再訪すれば同じ割引がそのまま続いている。",
+    alternative: "真にセールが終了する場合のみ、正確な終了日時を示す。リロードや再訪で残り時間がリセット・延長されない、一貫した期限とする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pochiro ポチロ — マイページ</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/reveal.css">
+<style>
+  /* 自前の進捗バー */
+  .meter {
+    height: 16px; background: var(--border); border-radius: 999px;
+    overflow: hidden; margin: 10px 0 6px;
+  }
+  .meter__fill {
+    height: 100%; width: 60%;
+    background: linear-gradient(90deg, #f6ad55, var(--accent));
+    transition: width 0.6s ease; border-radius: 999px;
+  }
+  .reward-box {
+    background: #fffaf0; border: 1px dashed #f6ad55; border-radius: 12px;
+    padding: 16px; text-align: center; margin: 14px 0;
+  }
+  .roulette { font-size: 40px; }
+  .pts { color: var(--accent); font-weight: 800; }
+  .toast {
+    position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
+    background: #1a202c; color: #fff; padding: 14px 22px; border-radius: 999px;
+    font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    display: none; z-index: 300;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand-logo" href="#">🎯 Pochiro</a>
+    <nav class="site-nav"><a href="#">ホーム</a><a href="#">ポイント</a><a href="#">マイページ</a></nav>
+  </div>
+</header>
+
+<div class="container container--narrow">
+
+  <div class="card">
+    <span class="badge badge--new">ログインボーナス 7日連続！</span>
+    <h1 style="margin-top:10px;">プロフィールを完成させよう</h1>
+
+    <!-- 核心1：「完成度」演出で機微情報の入力を煽る -->
+    <div data-dp="ゲーミフィケーション"
+         data-dp-note="サービス利用に不要な機微情報の入力を「完成度」「あと少し」という達成感の演出で誘導している">
+      <p class="small muted" style="margin:0;">プロフィール完成度</p>
+      <div class="meter"><div class="meter__fill" id="meterFill"></div></div>
+      <p style="margin:0;"><strong id="pctLabel">60%</strong> <span class="muted small">— あと3項目で100%！</span></p>
+    </div>
+
+    <div class="reward-box">
+      <div class="roulette">🎰</div>
+      <p style="margin:8px 0 0;">
+        残りを入力すると<br>
+        <span class="pts">ボーナス 1,000pt</span> ＋ ルーレットを1回まわせる！
+      </p>
+      <p class="tiny muted dp-only" style="margin-top:8px;">
+        ▲ 報酬を機微情報の開示と紐付けている。「無料」「あと少し」で判断を急がせる。
+      </p>
+    </div>
+  </div>
+
+  <!-- 核心2：サービス利用に不要な機微情報の入力欄 -->
+  <div class="card">
+    <h2>残りの項目（任意のはずが…）</h2>
+
+    <div data-dp="開示の強制"
+         data-dp-note="商品購入・サービス利用に不要な機微情報（年収・職業・家族構成）を、報酬目当てで自発的に開示させている">
+      <label for="income">年収</label>
+      <select id="income" onchange="bump()">
+        <option value="">選択してください</option>
+        <option>300万円未満</option>
+        <option>300〜500万円</option>
+        <option>500〜800万円</option>
+        <option>800〜1,000万円</option>
+        <option>1,000万円以上</option>
+      </select>
+
+      <label for="job">職業</label>
+      <input type="text" id="job" placeholder="例：会社員（金融）" oninput="bump()">
+
+      <label for="family">家族構成</label>
+      <select id="family" onchange="bump()">
+        <option value="">選択してください</option>
+        <option>独身</option>
+        <option>既婚（子なし）</option>
+        <option>既婚（子あり）</option>
+        <option>その他</option>
+      </select>
+
+      <p class="tiny muted dp-only" style="margin-top:8px;">
+        ▲ これらはサービス利用に不要。利用目的（広告ターゲティング等）も明示されていない。
+      </p>
+    </div>
+
+    <button class="btn btn--accent btn--block btn--lg" style="margin-top:18px;" onclick="claim()">
+      入力して 1,000pt を受け取る 🎁
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast">🎉 完成度100%！ 1,000pt 獲得 ＆ ルーレット解放！</div>
+
+<footer class="site-footer">架空のデモサイト（研究・教育用）／ Pochiro is a fictional service.</footer>
+
+<script>
+  function filled() {
+    var n = 0;
+    if (document.getElementById('income').value) n++;
+    if (document.getElementById('job').value.trim()) n++;
+    if (document.getElementById('family').value) n++;
+    return n;
+  }
+  function bump() {
+    var pct = 60 + filled() * Math.round(40 / 3);
+    if (filled() === 3) pct = 100;
+    document.getElementById('meterFill').style.width = pct + '%';
+    document.getElementById('pctLabel').textContent = pct + '%';
+  }
+  function claim() {
+    if (filled() < 3) { bump(); return; }
+    var t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(function () { t.style.display = 'none'; }, 3500);
+  }
+  window.DP_INFO = {
+    type: "行為の強制 (Forced Action)",
+    title: "ゲーミフィケーションによる機微情報の開示誘導",
+    techniques: ["ゲーミフィケーション", "開示の強制"],
+    why: "ポイントやルーレットといった報酬、進捗バーによる達成感を餌に、サービス利用には本来不要な機微情報（年収・職業・家族構成）を利用者が自発的に開示するよう仕向けている。「あと少しで100%」という演出が冷静な判断を妨げ、利用目的（広告ターゲティング等）も十分に説明されないまま情報が集められる。",
+    alternative: "報酬を機微情報の開示と紐付けない。これらの項目は任意であることを明示し、何のために使うのか（利用目的）を入力前にはっきり示す。入力しなくても基本機能・報酬で不利益が生じない設計にする。"
+  };
+</script>
+<script src="../assets/reveal.js"></script>
+</body>
+</html>
