@@ -3,7 +3,7 @@
 NDDA（[ダークパターンとは](https://www.ndda.net/about-dark-pattern/)）が示す **ダークパターン7類型** を、
 実際に体験できるWeb UIとして再現した教育用デモです。素のHTML/CSS/JSのみで構成され、ビルド不要で動作します。
 
-🔗 **公開サイト: https://katzkawai.github.io/dark-patterns-demo/**
+🔗 **公開サイト: https://katzkawai.org/dark-patterns-demo/**
 
 各ページは一見ふつうのサイトに見えます。画面右上の **「🔍 種明かし」** ボタンを押すと、
 - どの要素にどの手口が仕込まれているか（赤枠ハイライト＋ラベル）
